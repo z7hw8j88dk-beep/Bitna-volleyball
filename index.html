@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>빛나국 배구왕</title>
+  <title>빛나국 배구왕 v1.03</title>
   <meta name="application-name" content="빛나국 배구왕" />
   <meta name="apple-mobile-web-app-title" content="빛나국 배구왕" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,7 +44,6 @@
       touch-action: manipulation;
     }
 
-    /* Screens */
     .screen {
       position: fixed;
       inset: 0;
@@ -53,9 +52,7 @@
       height: 100dvh;
       overflow: hidden;
     }
-    .screen.active {
-      display: flex;
-    }
+    .screen.active { display: flex; }
 
     /* =========================================================================
        OPENING SCREEN
@@ -89,14 +86,30 @@
       padding: 8px 14px;
       border-radius: 999px;
       border: 2px solid rgba(255, 255, 255, 0.85);
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
       color: #ffffff;
       backdrop-filter: blur(6px);
       cursor: pointer;
       transition: transform 0.12s ease, background 0.12s ease;
     }
-    .util-pill:hover { transform: translateY(-2px); background: rgba(15, 23, 42, 0.78); }
+    .util-pill:hover { transform: translateY(-2px); background: rgba(15, 23, 42, 0.8); }
     .util-pill:active { transform: scale(0.95); }
+
+    .version-badge {
+      position: absolute;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 5;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fef08a;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.98rem;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+    }
 
     .open-content {
       position: relative;
@@ -106,7 +119,7 @@
       align-items: center;
       justify-content: center;
       gap: 22px;
-      width: min(760px, 94vw);
+      width: min(780px, 94vw);
       padding: 12px;
       text-align: center;
     }
@@ -153,13 +166,13 @@
     .mode-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(15, 23, 42, 0.35); }
 
     .controls-card {
-      background: rgba(15, 23, 42, 0.68);
+      background: rgba(15, 23, 42, 0.7);
       border: 2px solid rgba(255, 255, 255, 0.6);
       border-radius: 18px;
       padding: 12px 18px;
       color: #f8fafc;
       backdrop-filter: blur(8px);
-      width: min(680px, 94vw);
+      width: min(700px, 94vw);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -224,8 +237,8 @@
     .p-card.p2 { flex-direction: row-reverse; text-align: right; }
 
     .p-avatar-wrap {
-      width: 96px;
-      height: 96px;
+      width: 98px;
+      height: 98px;
       border-radius: 16px;
       background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
       border: 2.5px solid #cbd5e1;
@@ -238,31 +251,13 @@
       background: linear-gradient(180deg, #fef2f2 0%, #fee2e2 100%);
     }
     .p-info { flex: 1; min-width: 0; }
-    .p-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .p-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .p-card.p2 .p-head { justify-content: flex-end; }
-    .p-slot {
-      font-size: 0.8rem;
-      padding: 2px 8px;
-      border-radius: 7px;
-      color: #ffffff;
-    }
+    .p-slot { font-size: 0.8rem; padding: 2px 8px; border-radius: 7px; color: #ffffff; }
     .p-slot.s1 { background: var(--p1); }
     .p-slot.s2 { background: var(--p2); }
-    .p-name {
-      font-size: clamp(1.25rem, 2.3vw, 1.55rem);
-      color: var(--ink);
-    }
-    .g-tag {
-      font-size: 0.72rem;
-      padding: 1px 7px;
-      border-radius: 999px;
-      color: #ffffff;
-    }
+    .p-name { font-size: clamp(1.25rem, 2.3vw, 1.55rem); color: var(--ink); }
+    .g-tag { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; color: #ffffff; }
     .g-tag.M { background: #3b82f6; }
     .g-tag.F { background: #ec4899; }
     .g-tag.C { background: #8b5cf6; }
@@ -332,16 +327,8 @@
       padding: 6px 12px;
       flex-shrink: 0;
     }
-    .bar-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .bar-label {
-      font-size: 0.88rem;
-      color: var(--sub);
-    }
+    .bar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .bar-label { font-size: 0.88rem; color: var(--sub); }
     .chip-btn {
       font-family: 'Jua', sans-serif;
       font-size: 0.88rem;
@@ -352,11 +339,7 @@
       color: var(--ink);
       cursor: pointer;
     }
-    .chip-btn.active {
-      background: #2563eb;
-      border-color: #1d4ed8;
-      color: #ffffff;
-    }
+    .chip-btn.active { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
     .start-btn {
       font-family: 'Jua', sans-serif;
       font-size: 1.18rem;
@@ -371,12 +354,7 @@
     .start-btn:hover { filter: brightness(1.06); }
     .start-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #166534; }
 
-    .roster-wrap {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 2px;
-    }
+    .roster-wrap { flex: 1; min-height: 0; overflow-y: auto; padding: 2px; }
     .roster-grid {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -384,9 +362,7 @@
       height: 100%;
       align-content: start;
     }
-    @media (max-width: 1080px) {
-      .roster-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    }
+    @media (max-width: 1080px) { .roster-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
     @media (max-width: 720px) {
       .roster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .p-avatar-wrap { width: 72px; height: 72px; }
@@ -427,11 +403,7 @@
     .pick-tag.t2 { right: 4px; background: var(--p2); }
     .c-card.picked-1 .pick-tag.t1 { display: inline-block; }
     .c-card.picked-2 .pick-tag.t2 { display: inline-block; }
-    .c-name {
-      font-size: 0.98rem;
-      color: var(--ink);
-      line-height: 1.1;
-    }
+    .c-name { font-size: 0.98rem; color: var(--ink); line-height: 1.1; }
     .c-sk {
       font-size: 0.72rem;
       color: #4f46e5;
@@ -444,16 +416,8 @@
     /* =========================================================================
        GAMEPLAY SCREEN & TOP SKY OVERLAY HUD
        ========================================================================= */
-    #game-screen {
-      position: fixed;
-      inset: 0;
-      background: #38bdf8;
-    }
-    #game-canvas {
-      display: block;
-      width: 100vw;
-      height: 100dvh;
-    }
+    #game-screen { position: fixed; inset: 0; background: #38bdf8; }
+    #game-canvas { display: block; width: 100vw; height: 100dvh; }
 
     .hud-overlay {
       position: fixed;
@@ -476,15 +440,8 @@
       color: #ffffff;
       max-width: 340px;
     }
-    .hud-player.right {
-      justify-self: end;
-      width: 100%;
-      text-align: right;
-    }
-    .hud-player.left {
-      justify-self: start;
-      width: 100%;
-    }
+    .hud-player.right { justify-self: end; width: 100%; text-align: right; }
+    .hud-player.left { justify-self: start; width: 100%; }
     .hud-name-row {
       display: flex;
       align-items: center;
@@ -501,11 +458,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .hud-skill-pct {
-      font-size: clamp(0.88rem, 1.5vw, 1.08rem);
-      color: #fef08a;
-      white-space: nowrap;
-    }
+    .hud-skill-pct { font-size: clamp(0.88rem, 1.5vw, 1.08rem); color: #fef08a; white-space: nowrap; }
     .skill-bar-bg {
       width: 100%;
       height: 16px;
@@ -535,12 +488,7 @@
       to { filter: brightness(1.35); }
     }
 
-    .hud-center {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
+    .hud-center { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .score-pill {
       background: rgba(15, 23, 42, 0.72);
       border: 2.5px solid rgba(255, 255, 255, 0.85);
@@ -556,11 +504,7 @@
     }
     .score-p1 { color: #93c5fd; }
     .score-p2 { color: #fca5a5; }
-    .hud-btns {
-      display: flex;
-      gap: 5px;
-      pointer-events: auto;
-    }
+    .hud-btns { display: flex; gap: 5px; pointer-events: auto; }
     .hud-btn {
       width: 34px;
       height: 34px;
@@ -592,17 +536,28 @@
       position: fixed;
       left: max(18px, env(safe-area-inset-left));
       bottom: max(18px, env(safe-area-inset-bottom));
-      width: 132px;
-      height: 132px;
+      width: 136px;
+      height: 136px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.34);
-      border: 3px solid rgba(255, 255, 255, 0.58);
+      background: rgba(15, 23, 42, 0.36);
+      border: 3px solid rgba(255, 255, 255, 0.6);
       pointer-events: auto;
       touch-action: none;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+    .joy-arrow {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.8rem;
+      pointer-events: none;
+    }
+    .joy-arrow.up { top: 8px; }
+    .joy-arrow.down { bottom: 8px; }
+    .joy-arrow.left { left: 10px; }
+    .joy-arrow.right { right: 10px; }
+
     .joy-knob {
       width: 56px;
       height: 56px;
@@ -639,20 +594,20 @@
       box-shadow: 0 6px 14px rgba(15, 23, 42, 0.35);
       touch-action: none;
     }
-    .t-btn.jump { background: rgba(34, 197, 94, 0.82); }
-    .t-btn.spike { background: rgba(239, 68, 68, 0.85); }
+    .t-btn.jump { background: rgba(34, 197, 94, 0.84); }
+    .t-btn.spike { background: rgba(239, 68, 68, 0.86); }
     .t-btn.skill {
       grid-column: span 2;
       justify-self: center;
       width: 112px;
       height: 52px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.88);
+      background: rgba(245, 158, 11, 0.9);
     }
     .t-btn.pressed { transform: scale(0.92); filter: brightness(1.2); }
 
     /* =========================================================================
-       MODALS (PAUSE, RESULT, ROTATE)
+       MODALS (PAUSE, RESULT, INSTALL, ROTATE)
        ========================================================================= */
     .modal-overlay {
       position: fixed;
@@ -683,21 +638,9 @@
       width: min(580px, 95vw);
       background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     }
-    .modal-title {
-      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
-      color: var(--ink);
-    }
-    .modal-score {
-      font-family: 'Bagel Fat One', cursive;
-      font-size: 2rem;
-      color: #ea580c;
-    }
-    .result-stage {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      width: 100%;
-    }
+    .modal-title { font-size: clamp(1.5rem, 3.2vw, 2.1rem); color: var(--ink); }
+    .modal-score { font-family: 'Bagel Fat One', cursive; font-size: 2rem; color: #ea580c; }
+    .result-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
     .result-box {
       border-radius: 18px;
       padding: 10px 8px;
@@ -715,23 +658,12 @@
       background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
       border: 3px solid #94a3b8;
     }
-    .result-badge {
-      font-size: 0.92rem;
-      padding: 2px 12px;
-      border-radius: 999px;
-      color: #ffffff;
-    }
+    .result-badge { font-size: 0.92rem; padding: 2px 12px; border-radius: 999px; color: #ffffff; }
     .result-box.winner .result-badge { background: #d97706; }
     .result-box.loser .result-badge { background: #64748b; }
     .result-char-name { font-size: 1.2rem; color: var(--ink); }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
     .primary-btn, .secondary-btn {
       font-family: 'Jua', sans-serif;
       font-size: 1.02rem;
@@ -745,12 +677,9 @@
       color: #ffffff;
       box-shadow: 0 4px 0 #1e3a8a;
     }
-    .secondary-btn {
-      background: #e2e8f0;
-      color: var(--ink);
-    }
+    .secondary-btn { background: #e2e8f0; color: var(--ink); }
 
-    /* Mobile Portrait Rotate Overlay (ONLY shown via JS on coarse touch mobile devices) */
+    /* Mobile Portrait Rotate Notice (ONLY shown via JS on coarse touch mobile) */
     #rotate-overlay {
       position: fixed;
       inset: 0;
@@ -813,6 +742,8 @@
         </div>
       </div>
     </div>
+
+    <div class="version-badge">v1.03</div>
   </section>
 
   <!-- 2. CHARACTER SELECT SCREEN -->
@@ -870,7 +801,7 @@
       <div class="hud-player left">
         <div class="hud-name-row">
           <span class="hud-char-name" id="hud-name-1">강찬우</span>
-          <span class="hud-skill-pct" id="hud-pct-1">⚡ 0%</span>
+          <span class="hud-skill-pct" id="hud-pct-1">📣 0%</span>
         </div>
         <div class="skill-bar-bg">
           <div class="skill-bar-fill" id="hud-bar-1"></div>
@@ -907,6 +838,10 @@
     <!-- Fixed Mobile Multi-Touch Controls -->
     <div id="touch-controls">
       <div class="joy-base" id="joy-base">
+        <span class="joy-arrow up">▲</span>
+        <span class="joy-arrow down">▼</span>
+        <span class="joy-arrow left">◀</span>
+        <span class="joy-arrow right">▶</span>
         <div class="joy-knob" id="joy-knob"></div>
       </div>
       <div class="act-pad">
@@ -971,18 +906,20 @@
 
   <script>
     /* =========================================================================
-       1. SKILLS & 24 CHARACTERS DATA
+       1. SKILLS & 24 CHARACTERS DATA (v1.03)
        ========================================================================= */
     const SKILLS = {
-      flash_dash:     { name: '번개 대시',        icon: '⚡', color: '#eab308', desc: '빠른 순간이동 대시 & 강타!' },
+      cheer_squad:    { name: '응원하기',         icon: '📣', color: '#f43f5e', desc: '응원단이 "강찬우!" 외치며 3초간 능력치 UP!' },
       mole_jump:      { name: '두더지',           icon: '🐹', color: '#a16207', desc: '땅속 0.5초 숨기 → 초고점프 강타!' },
+      tball_hyunwoo:  { name: '티볼부현우',       icon: '⚾', color: '#10b981', desc: '2초 내 공을 붙잡아 1초 뒤 배트로 초강력 홈런!' },
       power_spike:    { name: '불꽃 스파이크',    icon: '🔥', color: '#ef4444', desc: '강력한 불꽃 스파이크 강타!' },
-      curve_shot:     { name: '도깨비 커브',      icon: '🌀', color: '#a855f7', desc: '예측 불가 휘어지는 커브샷!' },
-      giant_guard:    { name: '철벽 거대화',      icon: '🛡️', color: '#f59e0b', desc: '3초간 몸이 커져 철벽 수비!' },
+      jeonbuk_seung:  { name: '전북현대',         icon: '⚽', color: '#16a34a', desc: '초록 유니폼 이승우 선수가 2초간 출전해 지원!' },
+      lightning_spike:{ name: '번개 스파이크',    icon: '⚡', color: '#eab308', desc: '찌릿한 번개 에너지를 실은 초고속 강타!' },
+      three_kingdoms: { name: '삼국지',           icon: '⚔️', color: '#dc2626', desc: '2초간 관우(강타)·장비(고속점프)·유비(쾌속) 랜덤 변신!' },
       tear_rain:      { name: '눈물비',           icon: '🌧️', color: '#38bdf8', desc: '2.5초간 눈물비가 공을 자동 수비!' },
       pig_eat:        { name: '꿀꿀돼지',         icon: '🐷', color: '#f472b6', desc: '공을 꿀꺽 먹고 1초 뒤 초강력 뱉기!' },
       sister_noise:   { name: '자매소음공해',     icon: '📢', color: '#ec4899', desc: '언니 소환! 2초간 음파로 공 날리기!' },
-      slow_mo:        { name: '집중의 눈',        icon: '👁️', color: '#06b6d4', desc: '2.5초간 공이 느려져 정확히 강타!' },
+      starlight_spike:{ name: '별빛 스파이크',    icon: '🌟', color: '#f59e0b', desc: '반짝이는 별빛 궤적으로 휘어지며 날아가는 강타!' },
       baduk_king:     { name: '바둑의제왕',       icon: '⚫', color: '#92400e', desc: '커다란 바둑판으로 공을 세게 강타!' },
       home_run:       { name: '득점왕',           icon: '⚾', color: '#ea580c', desc: '야구배트로 초대형 홈런 스파이크!' },
       hulk_yeseo:     { name: '다리 회복한 예서', icon: '💚', color: '#16a34a', desc: '깁스 파괴! 3초간 거대 헐크 변신!' },
@@ -991,7 +928,7 @@
       summon_bro:     { name: '남동생 소환',      icon: '👦', color: '#6366f1', desc: '3초간 남동생과 함께 협동 수비!' },
       dance_time:     { name: '춤추기',           icon: '💃', color: '#ec4899', desc: '2초간 스포트라이트 댄스 & 리듬 반사!' },
       cherry_tomato:  { name: '방울토마토',       icon: '🍅', color: '#e11d48', desc: '3초간 방울토마토 변신 스파이크!' },
-      bro_bat:        { name: '남동생 빠따',      icon: '🏏', color: '#1d4ed8', desc: '2초간 남동생을 배트처럼 휘둘러 강타!' },
+      alien_summon:   { name: '외계인 소환',      icon: '👽', color: '#22c55e', desc: 'UFO에서 산타모자 외계인이 내려와 1회 강타 후 귀환!' },
       ssireum_king:   { name: '씨름왕',           icon: '🤼', color: '#d97706', desc: '상대방을 넘어뜨려 1초간 기절!' },
       dog_walk:       { name: '강아지산책',       icon: '🐶', color: '#b45309', desc: '2초간 강아지 2마리가 바닥 수비!' },
       summon_sangwon: { name: '박상원 소환',      icon: '🤝', color: '#2563eb', desc: '2초간 바가지머리 박상원 소환!' },
@@ -999,30 +936,30 @@
     };
 
     const ROSTER = [
-      { id: 0,  name: '강찬우', gender: 'M', spd: 4, jmp: 3, pwr: 4, skill: 'flash_dash',     hair: 'spiky',    hairColor: '#1f2937', shirt: '#ef4444', accent: '#fef08a', skin: '#fde2c8', acc: 'headband' },
-      { id: 1,  name: '곽민주', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'mole_jump',      hair: 'bob',      hairColor: '#3f2e21', shirt: '#facc15', accent: '#1e293b', skin: '#ffe4cf', acc: 'starclip' },
-      { id: 2,  name: '권현우', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'power_spike',    hair: 'sporty',   hairColor: '#292524', shirt: '#10b981', accent: '#ffffff', skin: '#f6d5b8', acc: 'none' },
-      { id: 3,  name: '김려원', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'power_spike',    hair: 'long',     hairColor: '#1e1b4b', shirt: '#111827', accent: '#ffffff', skin: '#ffe8d6', acc: 'none', jersey: 'nike' },
-      { id: 4,  name: '김리윤', gender: 'M', spd: 4, jmp: 3, pwr: 4, skill: 'flash_dash',     hair: 'short',    hairColor: '#1c1917', shirt: '#16a34a', accent: '#dcfce7', skin: '#f5d0b5', acc: 'none', jersey: 'jeonbuk' },
-      { id: 5,  name: '김시온', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'curve_shot',     hair: 'parted',   hairColor: '#1e293b', shirt: '#06b6d4', accent: '#ecfeff', skin: '#fde2c8', acc: 'glasses' },
-      { id: 6,  name: '나세환', gender: 'M', spd: 3, jmp: 3, pwr: 5, skill: 'giant_guard',    hair: 'sporty',   hairColor: '#27272a', shirt: '#dc2626', accent: '#fed7aa', skin: '#f1c9a5', acc: 'headband' },
-      { id: 7,  name: '도은지', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'tear_rain',      hair: 'bob',      hairColor: '#451a03', shirt: '#111827', accent: '#ffffff', skin: '#ffe4cf', acc: 'starclip', jersey: 'adidas' },
-      { id: 8,  name: '박상원', gender: 'M', spd: 4, jmp: 3, pwr: 4, skill: 'pig_eat',        hair: 'bagaji',   hairColor: '#1f2937', shirt: '#2563eb', accent: '#bfdbfe', skin: '#fde2c8', acc: 'none' },
-      { id: 9,  name: '박하린', gender: 'F', spd: 3, jmp: 5, pwr: 3, skill: 'sister_noise',   hair: 'pigtails', hairColor: '#4a2c1d', shirt: '#22c55e', accent: '#dcfce7', skin: '#ffe8d6', acc: 'ribbon' },
-      { id: 10, name: '변지수', gender: 'F', spd: 4, jmp: 3, pwr: 4, skill: 'slow_mo',        hair: 'long',     hairColor: '#1e1b4b', shirt: '#0ea5e9', accent: '#e0f2fe', skin: '#ffe4cf', acc: 'glasses' },
-      { id: 11, name: '서아현', gender: 'F', spd: 3, jmp: 4, pwr: 4, skill: 'baduk_king',     hair: 'twinbuns', hairColor: '#3f2e21', shirt: '#f97316', accent: '#ffedd5', skin: '#fde2c8', acc: 'none' },
-      { id: 12, name: '송준호', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'home_run',       hair: 'bald',     hairColor: '#292524', shirt: '#e11d48', accent: '#ffe4e6', skin: '#f6d5b8', acc: 'none' },
-      { id: 13, name: '신예서', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'hulk_yeseo',     hair: 'long',     hairColor: '#111827', shirt: '#eab308', accent: '#fef9c3', skin: '#ffe8d6', acc: 'none', legCast: true },
-      { id: 14, name: '신지윤', gender: 'F', spd: 3, jmp: 4, pwr: 4, skill: 'carrot_hit',     customType: 'peter_rabbit' },
-      { id: 15, name: '안민준', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'hot_mandu',      customType: 'mandu' },
-      { id: 16, name: '이솔',   gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'summon_bro',     customType: 'chopsticks' },
-      { id: 17, name: '이윤서', gender: 'F', spd: 4, jmp: 3, pwr: 4, skill: 'dance_time',     hair: 'ponytail', hairColor: '#451a03', shirt: '#f43f5e', accent: '#ffe4e6', skin: '#fde2c8', acc: 'headband' },
-      { id: 18, name: '이채은', gender: 'F', spd: 4, jmp: 3, pwr: 4, skill: 'cherry_tomato',  hair: 'bob',      hairColor: '#292524', shirt: '#d97706', accent: '#fef3c7', skin: '#ffe4cf', acc: 'ribbon' },
-      { id: 19, name: '조수아', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'bro_bat',        hair: 'braid',    hairColor: '#3f2e21', shirt: '#1e3a8a', accent: '#ffffff', skin: '#ffe8d6', acc: 'none', jersey: 'navy_baseball' },
-      { id: 20, name: '최하준', gender: 'M', spd: 4, jmp: 3, pwr: 4, skill: 'ssireum_king',   hair: 'cap',      hairColor: '#111827', shirt: '#111827', capColor: '#111827', accent: '#475569', skin: '#f6d5b8', acc: 'none' },
-      { id: 21, name: '하선우', gender: 'M', spd: 5, jmp: 3, pwr: 3, skill: 'dog_walk',       hair: 'sporty',   hairColor: '#1c1917', shirt: '#3b82f6', accent: '#dbeafe', skin: '#fde2c8', acc: 'headband' },
-      { id: 22, name: '한가온', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'summon_sangwon', hair: 'curly',    hairColor: '#3f2e21', shirt: '#0891b2', accent: '#cffafe', skin: '#f5d0b5', acc: 'glasses' },
-      { id: 23, name: '쫑이',   gender: 'C', spd: 4, jmp: 4, pwr: 5, skill: 'cat_punch',      customType: 'cat' }
+      { id: 0,  name: '강찬우', gender: 'M', spd: 4, jmp: 3, pwr: 4, skill: 'cheer_squad',     hair: 'spiky',    hairColor: '#1f2937', shirt: '#ef4444', accent: '#fef08a', skin: '#fde2c8', acc: 'headband' },
+      { id: 1,  name: '곽민주', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'mole_jump',       hair: 'bob',      hairColor: '#3f2e21', shirt: '#facc15', accent: '#1e293b', skin: '#ffe4cf', acc: 'starclip' },
+      { id: 2,  name: '권현우', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'tball_hyunwoo',   hair: 'sporty',   hairColor: '#292524', shirt: '#10b981', accent: '#ffffff', skin: '#f6d5b8', acc: 'none' },
+      { id: 3,  name: '김려원', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'power_spike',     hair: 'long',     hairColor: '#1e1b4b', shirt: '#111827', accent: '#ffffff', skin: '#ffe8d6', acc: 'none', jersey: 'nike' },
+      { id: 4,  name: '김리윤', gender: 'M', spd: 4, jmp: 3, pwr: 4, skill: 'jeonbuk_seung',   hair: 'short',    hairColor: '#1c1917', shirt: '#16a34a', accent: '#dcfce7', skin: '#f5d0b5', acc: 'none', jersey: 'jeonbuk' },
+      { id: 5,  name: '김시온', gender: 'M', spd: 4, jmp: 4, pwr: 4, skill: 'lightning_spike', hair: 'spiky',    hairColor: '#1e293b', shirt: '#2563eb', accent: '#facc15', skin: '#fde2c8', acc: 'none' },
+      { id: 6,  name: '나세환', gender: 'M', spd: 3, jmp: 3, pwr: 5, skill: 'three_kingdoms',  hair: 'sporty',   hairColor: '#27272a', shirt: '#dc2626', accent: '#fed7aa', skin: '#f1c9a5', acc: 'headband' },
+      { id: 7,  name: '도은지', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'tear_rain',       hair: 'bob',      hairColor: '#451a03', shirt: '#111827', accent: '#ffffff', skin: '#ffe4cf', acc: 'starclip', jersey: 'adidas' },
+      { id: 8,  name: '박상원', gender: 'M', spd: 4, jmp: 3, pwr: 4, skill: 'pig_eat',         hair: 'bagaji',   hairColor: '#1f2937', shirt: '#2563eb', accent: '#bfdbfe', skin: '#fde2c8', acc: 'none' },
+      { id: 9,  name: '박하린', gender: 'F', spd: 3, jmp: 5, pwr: 3, skill: 'sister_noise',    hair: 'pigtails', hairColor: '#4a2c1d', shirt: '#22c55e', accent: '#dcfce7', skin: '#ffe8d6', acc: 'ribbon' },
+      { id: 10, name: '변지수', gender: 'F', spd: 4, jmp: 4, pwr: 4, skill: 'starlight_spike', hair: 'ponytail', hairColor: '#3f2e21', shirt: '#2dd4bf', accent: '#f472b6', skin: '#ffe8d6', acc: 'starclip' },
+      { id: 11, name: '서아현', gender: 'F', spd: 3, jmp: 4, pwr: 4, skill: 'baduk_king',      hair: 'twinbuns', hairColor: '#3f2e21', shirt: '#f97316', accent: '#ffedd5', skin: '#fde2c8', acc: 'none' },
+      { id: 12, name: '송준호', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'home_run',        hair: 'bald',     hairColor: '#292524', shirt: '#e11d48', accent: '#ffe4e6', skin: '#f6d5b8', acc: 'none' },
+      { id: 13, name: '신예서', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'hulk_yeseo',      hair: 'long',     hairColor: '#111827', shirt: '#eab308', accent: '#fef9c3', skin: '#ffe8d6', acc: 'none', legCast: true },
+      { id: 14, name: '신지윤', gender: 'F', spd: 3, jmp: 4, pwr: 4, skill: 'carrot_hit',      customType: 'peter_rabbit' },
+      { id: 15, name: '안민준', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'hot_mandu',       customType: 'mandu' },
+      { id: 16, name: '이솔',   gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'summon_bro',      customType: 'chopsticks' },
+      { id: 17, name: '이윤서', gender: 'F', spd: 4, jmp: 3, pwr: 4, skill: 'dance_time',      hair: 'ponytail', hairColor: '#451a03', shirt: '#f43f5e', accent: '#ffe4e6', skin: '#fde2c8', acc: 'headband' },
+      { id: 18, name: '이채은', gender: 'F', spd: 4, jmp: 3, pwr: 4, skill: 'cherry_tomato',   hair: 'bob',      hairColor: '#292524', shirt: '#d97706', accent: '#fef3c7', skin: '#ffe4cf', acc: 'ribbon' },
+      { id: 19, name: '조수아', gender: 'F', spd: 4, jmp: 4, pwr: 3, skill: 'alien_summon',    hair: 'braid',    hairColor: '#3f2e21', shirt: '#1e3a8a', accent: '#ffffff', skin: '#ffe8d6', acc: 'none', jersey: 'navy_baseball' },
+      { id: 20, name: '최하준', gender: 'M', spd: 4, jmp: 3, pwr: 4, skill: 'ssireum_king',    hair: 'cap',      hairColor: '#111827', shirt: '#111827', capColor: '#111827', accent: '#475569', skin: '#f6d5b8', acc: 'none' },
+      { id: 21, name: '하선우', gender: 'M', spd: 5, jmp: 3, pwr: 3, skill: 'dog_walk',        hair: 'sporty',   hairColor: '#1c1917', shirt: '#3b82f6', accent: '#dbeafe', skin: '#fde2c8', acc: 'headband' },
+      { id: 22, name: '한가온', gender: 'M', spd: 3, jmp: 4, pwr: 4, skill: 'summon_sangwon',  hair: 'curly',    hairColor: '#3f2e21', shirt: '#0891b2', accent: '#cffafe', skin: '#f5d0b5', acc: 'glasses' },
+      { id: 23, name: '쫑이',   gender: 'C', spd: 4, jmp: 4, pwr: 5, skill: 'cat_punch',       customType: 'cat' }
     ];
 
     /* =========================================================================
@@ -1041,9 +978,7 @@
             const AC = window.AudioContext || window.webkitAudioContext;
             if (AC) this.ctx = new AC();
           }
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume();
-          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
         } catch (e) {}
       },
 
@@ -1057,9 +992,7 @@
           const gain = this.ctx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, t);
-          if (endFreq !== null) {
-            osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), t + dur);
-          }
+          if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(25, endFreq), t + dur);
           gain.gain.setValueAtTime(vol, t);
           gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
           osc.connect(gain);
@@ -1096,19 +1029,14 @@
         this.bgmTimer = setInterval(() => {
           if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
           const i = this.bgmStep % data.lead.length;
-          const lf = data.lead[i];
-          const bf = data.bass[i];
-          if (lf) this.tone(lf, 'square', (data.tempo / 1000) * 0.78, 0.032);
-          if (bf) this.tone(bf, 'triangle', (data.tempo / 1000) * 0.85, 0.048);
+          if (data.lead[i]) this.tone(data.lead[i], 'square', (data.tempo / 1000) * 0.78, 0.032);
+          if (data.bass[i]) this.tone(data.bass[i], 'triangle', (data.tempo / 1000) * 0.85, 0.048);
           this.bgmStep++;
         }, data.tempo);
       },
 
       stopBGM() {
-        if (this.bgmTimer) {
-          clearInterval(this.bgmTimer);
-          this.bgmTimer = null;
-        }
+        if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
         this.bgmTrack = null;
       },
 
@@ -1132,13 +1060,14 @@
       spike()  { this.tone(540, 'sawtooth', 0.16, 0.13, 120); },
       dive()   { this.tone(180, 'sine', 0.12, 0.11, 90); },
       punch()  { this.tone(170, 'square', 0.22, 0.18, 45); this.tone(420, 'sawtooth', 0.14, 0.11, 95); },
+      ufo()    { this.tone(420, 'sine', 0.32, 0.1, 880); setTimeout(() => this.tone(880, 'sine', 0.25, 0.08, 520), 160); },
       skill()  { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 'triangle', 0.12, 0.11), i * 45)); },
       score()  { [440, 554, 659].forEach((f, i) => setTimeout(() => this.tone(f, 'sine', 0.15, 0.12), i * 65)); },
       angel()  { [523, 659, 784, 987, 1046, 1318, 1568].forEach((f, i) => setTimeout(() => this.tone(f, 'sine', 0.3, 0.1), i * 55)); }
     };
 
     /* =========================================================================
-       3. PLAYGROUND & CHARACTER RENDERING ENGINE
+       3. PLAYGROUND, CHARACTERS & SPECIAL SUMMONS RENDERING ENGINE
        ========================================================================= */
     const GW = 1000;
     const GH = 560;
@@ -1147,7 +1076,6 @@
     const NET_TOP = 294;
 
     function drawPlayground(ctx, t) {
-      // Sky gradient
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
       sky.addColorStop(0, '#38bdf8');
       sky.addColorStop(0.6, '#7dd3fc');
@@ -1155,7 +1083,6 @@
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, GW, GROUND_Y);
 
-      // Sun
       ctx.save();
       ctx.fillStyle = '#fef08a';
       ctx.shadowColor = '#facc15';
@@ -1165,7 +1092,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Drifting clouds
       const drawCloud = (cx, cy, s) => {
         ctx.fillStyle = 'rgba(255,255,255,0.88)';
         ctx.beginPath();
@@ -1178,7 +1104,6 @@
       drawCloud(((t * 10 + 460) % (GW + 160)) - 80, 68, 0.85);
       drawCloud(((t * 12 + 780) % (GW + 160)) - 80, 120, 0.9);
 
-      // Distant hills
       ctx.fillStyle = '#86efac';
       ctx.beginPath();
       ctx.moveTo(0, GROUND_Y - 40);
@@ -1189,26 +1114,22 @@
       ctx.closePath();
       ctx.fill();
 
-      // Elementary school building
+      // School building
       const bx = 260, by = GROUND_Y - 148, bw = 480, bh = 112;
       ctx.fillStyle = '#fef3c7';
       ctx.fillRect(bx, by, bw, bh);
       ctx.fillStyle = '#ef4444';
       ctx.fillRect(bx - 8, by - 12, bw + 16, 14);
-      // School clock tower
       ctx.fillStyle = '#fde68a';
       ctx.fillRect(NET_X - 36, by - 40, 72, 40);
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(NET_X, by - 20, 13, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(NET_X, by - 20, 13, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(NET_X, by - 20); ctx.lineTo(NET_X, by - 28);
       ctx.moveTo(NET_X, by - 20); ctx.lineTo(NET_X + 6, by - 20);
       ctx.stroke();
-      // Windows
       ctx.fillStyle = '#93c5fd';
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 9; c++) {
@@ -1216,11 +1137,9 @@
           ctx.fillRect(bx + 20 + c * 50, by + 18 + r * 44, 34, 26);
         }
       }
-      // School entrance
       ctx.fillStyle = '#92400e';
       ctx.fillRect(NET_X - 24, by + 62, 48, 50);
 
-      // Playground trees
       const drawTree = (tx, ty) => {
         ctx.fillStyle = '#92400e';
         ctx.fillRect(tx - 8, ty - 38, 16, 40);
@@ -1236,7 +1155,6 @@
       drawTree(805, GROUND_Y - 24);
       drawTree(895, GROUND_Y - 20);
 
-      // Sand court
       const sand = ctx.createLinearGradient(0, GROUND_Y - 20, 0, GH);
       sand.addColorStop(0, '#fcd34d');
       sand.addColorStop(0.25, '#f59e0b');
@@ -1244,7 +1162,6 @@
       ctx.fillStyle = sand;
       ctx.fillRect(0, GROUND_Y - 20, GW, GH - (GROUND_Y - 20));
 
-      // White court lines
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.88)';
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -1252,7 +1169,7 @@
       ctx.lineTo(GW - 28, GROUND_Y + 6);
       ctx.stroke();
 
-      // Volleyball Net
+      // Net
       ctx.fillStyle = '#e2e8f0';
       ctx.fillRect(NET_X - 6, NET_TOP, 12, GROUND_Y - NET_TOP + 8);
       ctx.fillStyle = '#ef4444';
@@ -1260,45 +1177,29 @@
       ctx.strokeStyle = 'rgba(255,255,255,0.65)';
       ctx.lineWidth = 1.5;
       for (let ny = NET_TOP + 14; ny < GROUND_Y; ny += 16) {
-        ctx.beginPath();
-        ctx.moveTo(NET_X - 6, ny);
-        ctx.lineTo(NET_X + 6, ny);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(NET_X - 6, ny); ctx.lineTo(NET_X + 6, ny); ctx.stroke();
       }
     }
 
     function drawVolleyball(ctx, x, y, r, angle, effect) {
       ctx.save();
       ctx.translate(x, y);
-      if (effect === 'fire') {
-        ctx.shadowColor = '#ef4444';
-        ctx.shadowBlur = 22;
-      } else if (effect === 'curve') {
-        ctx.shadowColor = '#a855f7';
-        ctx.shadowBlur = 18;
-      }
+      if (effect === 'fire') { ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 22; }
+      else if (effect === 'curve') { ctx.shadowColor = '#a855f7'; ctx.shadowBlur = 18; }
+      else if (effect === 'green') { ctx.shadowColor = '#22c55e'; ctx.shadowBlur = 20; }
       ctx.rotate(angle);
       ctx.fillStyle = effect === 'fire' ? '#fef08a' : '#ffffff';
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
 
-      // Colored volleyball stripes
-      ctx.strokeStyle = effect === 'fire' ? '#ef4444' : (effect === 'curve' ? '#9333ea' : '#2563eb');
+      ctx.strokeStyle = effect === 'fire' ? '#ef4444' : (effect === 'green' ? '#16a34a' : '#2563eb');
       ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.72, -0.4, 2.2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.72, -0.4, 2.2); ctx.stroke();
       ctx.strokeStyle = '#facc15';
-      ctx.beginPath();
-      ctx.arc(0, 0, r * 0.72, 2.2, 4.4);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.72, 2.2, 4.4); ctx.stroke();
 
       ctx.strokeStyle = '#1e293b';
       ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.arc(0, 0, r, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
 
@@ -1307,17 +1208,10 @@
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 2.6;
         ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(-6 + eyeOff, eyeY, 3.8, Math.PI * 1.1, Math.PI * 1.9);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(6 + eyeOff, eyeY, 3.8, Math.PI * 1.1, Math.PI * 1.9);
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(-6 + eyeOff, eyeY, 3.8, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+        ctx.beginPath(); ctx.arc(6 + eyeOff, eyeY, 3.8, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
         ctx.fillStyle = '#ef4444';
-        ctx.beginPath();
-        ctx.arc(eyeOff, mouthY, 5.2, 0, Math.PI);
-        ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(eyeOff, mouthY, 5.2, 0, Math.PI); ctx.fill(); ctx.stroke();
       } else if (state.mood === 'cry') {
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 2.4;
@@ -1336,9 +1230,7 @@
         ctx.fill();
         ctx.strokeStyle = '#7c2d12';
         ctx.lineWidth = 1.9;
-        ctx.beginPath();
-        ctx.arc(eyeOff, mouthY + 3, 4.2, Math.PI * 1.15, Math.PI * 1.85);
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(eyeOff, mouthY + 3, 4.2, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
       } else {
         ctx.fillStyle = '#0f172a';
         ctx.beginPath();
@@ -1363,12 +1255,10 @@
       }
     }
 
+    /* --- Special Species & Transformations --- */
     function drawPeterRabbit(ctx, x, y, scale, facing, state) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
       if (state.diving) { ctx.translate(0, 10); ctx.rotate(facing * 0.7); }
-      // Long rabbit ears
       ctx.fillStyle = '#d6b48c';
       ctx.beginPath();
       ctx.ellipse(-8, -46, 5.5, 16, -0.15, 0, Math.PI * 2);
@@ -1379,72 +1269,44 @@
       ctx.ellipse(-8, -46, 2.6, 11, -0.15, 0, Math.PI * 2);
       ctx.ellipse(8, -46, 2.6, 11, 0.15, 0, Math.PI * 2);
       ctx.fill();
-      // Feet
       ctx.fillStyle = '#b08968';
       ctx.beginPath();
       ctx.ellipse(-8, 17, 7, 4.5, 0, 0, Math.PI * 2);
       ctx.ellipse(8, 17, 7, 4.5, 0, 0, Math.PI * 2);
       ctx.fill();
-      // Blue Peter Rabbit jacket
       ctx.fillStyle = '#2563eb';
-      ctx.beginPath();
-      ctx.roundRect(-16, -8, 32, 24, 10);
-      ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-16, -8, 32, 24, 10); ctx.fill();
       ctx.fillStyle = '#facc15';
-      ctx.beginPath();
-      ctx.arc(-4, 0, 2.2, 0, Math.PI * 2);
-      ctx.arc(-4, 8, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-      // Head
+      ctx.beginPath(); ctx.arc(-4, 0, 2.2, 0, Math.PI * 2); ctx.arc(-4, 8, 2.2, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#d6b48c';
-      ctx.beginPath();
-      ctx.arc(0, -22, 18, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -22, 18, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fef3c7';
-      ctx.beginPath();
-      ctx.ellipse(facing * 2, -16, 10, 7, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(facing * 2, -16, 10, 7, 0, 0, Math.PI * 2); ctx.fill();
       drawExpressionOverlay(ctx, facing * 2.4, -23, -14, state);
       ctx.restore();
     }
 
     function drawMandu(ctx, x, y, scale, facing, state) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
       if (state.diving) { ctx.translate(0, 10); ctx.rotate(facing * 0.7); }
       const isHot = state.activeSkill === 'hot_mandu';
       if (isHot) {
-        ctx.shadowColor = '#ef4444';
-        ctx.shadowBlur = 18;
-      }
-      // Steam puffs when hot
-      if (isHot) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-        ctx.lineWidth = 2.5;
+        ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 18;
+        ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2.5;
         const off = (Date.now() * 0.04) % 10;
         for (let i = -1; i <= 1; i++) {
-          ctx.beginPath();
-          ctx.moveTo(i * 12, -38 - off);
-          ctx.quadraticCurveTo(i * 12 + 4, -46 - off, i * 12, -54 - off);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(i * 12, -38 - off);
+          ctx.quadraticCurveTo(i * 12 + 4, -46 - off, i * 12, -54 - off); ctx.stroke();
         }
       }
-      // Dumpling body
       ctx.fillStyle = isHot ? '#ef4444' : '#fffbeb';
       ctx.strokeStyle = isHot ? '#991b1b' : '#d6d3d1';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(-24, 14);
-      ctx.quadraticCurveTo(-28, -22, 0, -34);
-      ctx.quadraticCurveTo(28, -22, 24, 14);
-      ctx.quadraticCurveTo(0, 22, -24, 14);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      // Pleats on top
-      ctx.strokeStyle = isHot ? '#fca5a5' : '#cbd5e1';
-      ctx.lineWidth = 2;
+      ctx.moveTo(-24, 14); ctx.quadraticCurveTo(-28, -22, 0, -34);
+      ctx.quadraticCurveTo(28, -22, 24, 14); ctx.quadraticCurveTo(0, 22, -24, 14);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = isHot ? '#fca5a5' : '#cbd5e1'; ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(-8, -30); ctx.lineTo(-4, -20);
       ctx.moveTo(0, -34); ctx.lineTo(0, -21);
@@ -1455,495 +1317,493 @@
     }
 
     function drawChopsticks(ctx, x, y, scale, facing, state) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
       if (state.diving) { ctx.translate(0, 10); ctx.rotate(facing * 0.7); }
-      // Two wooden chopsticks
-      ctx.fillStyle = '#d97706';
-      ctx.strokeStyle = '#78350f';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(-13, -44, 11, 64, 4);
-      ctx.roundRect(2, -44, 11, 64, 4);
-      ctx.fill();
-      ctx.stroke();
-      // Paper wrapper band
-      ctx.fillStyle = '#fef3c7';
-      ctx.fillRect(-14, -6, 28, 16);
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(-14, -2, 28, 4);
+      ctx.fillStyle = '#d97706'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-13, -44, 11, 64, 4); ctx.roundRect(2, -44, 11, 64, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fef3c7'; ctx.fillRect(-14, -6, 28, 16);
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(-14, -2, 28, 4);
       drawExpressionOverlay(ctx, facing * 1.8, -22, -13, state);
       ctx.restore();
     }
 
     function drawWhiteCat(ctx, x, y, scale, facing, state) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
       if (state.diving) { ctx.translate(0, 10); ctx.rotate(facing * 0.7); }
-      // Tail
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 6;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(-facing * 14, 10);
-      ctx.quadraticCurveTo(-facing * 28, 2, -facing * 24, -14);
-      ctx.stroke();
-      // Body
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = '#cbd5e1';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(-16, -6, 32, 24, 12);
-      ctx.fill();
-      ctx.stroke();
-      // Red collar
-      ctx.fillStyle = '#f43f5e';
-      ctx.fillRect(-13, -6, 26, 5);
-      ctx.fillStyle = '#facc15';
-      ctx.beginPath();
-      ctx.arc(0, -2, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-      // Cat ears
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-facing * 14, 10); ctx.quadraticCurveTo(-facing * 28, 2, -facing * 24, -14); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(-16, -6, 32, 24, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(-13, -6, 26, 5);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, -2, 3.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.moveTo(-16, -28); ctx.lineTo(-19, -45); ctx.lineTo(-4, -36);
       ctx.moveTo(16, -28); ctx.lineTo(19, -45); ctx.lineTo(4, -36);
-      ctx.fill();
-      ctx.stroke();
+      ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fbcfe8';
       ctx.beginPath();
       ctx.moveTo(-14, -30); ctx.lineTo(-16, -40); ctx.lineTo(-7, -34);
       ctx.moveTo(14, -30); ctx.lineTo(16, -40); ctx.lineTo(7, -34);
       ctx.fill();
-      // Head
       ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(0, -22, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.arc(0, -22, 18, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      // Whiskers
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(-14, -19); ctx.lineTo(-24, -21);
-      ctx.moveTo(-14, -16); ctx.lineTo(-24, -15);
-      ctx.moveTo(14, -19); ctx.lineTo(24, -21);
-      ctx.moveTo(14, -16); ctx.lineTo(24, -15);
+      ctx.moveTo(-14, -19); ctx.lineTo(-24, -21); ctx.moveTo(-14, -16); ctx.lineTo(-24, -15);
+      ctx.moveTo(14, -19); ctx.lineTo(24, -21); ctx.moveTo(14, -16); ctx.lineTo(24, -15);
       ctx.stroke();
       drawExpressionOverlay(ctx, facing * 2.2, -23, -15, state);
       ctx.restore();
     }
 
     function drawHulkYeseo(ctx, x, y, scale, facing, state) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale * 1.28, scale * 1.28);
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale * 1.28, scale * 1.28);
       if (state.diving) { ctx.translate(0, 10); ctx.rotate(facing * 0.7); }
-      ctx.shadowColor = '#22c55e';
-      ctx.shadowBlur = 18;
-      // Back black long hair
+      ctx.shadowColor = '#22c55e'; ctx.shadowBlur = 18;
       ctx.fillStyle = '#111827';
-      ctx.beginPath();
-      ctx.roundRect(-22, -38, 44, 44, 14);
-      ctx.fill();
-      // Muscular healed legs
+      ctx.beginPath(); ctx.roundRect(-22, -38, 44, 44, 14); ctx.fill();
       const leg = state.moving ? Math.sin(Date.now() * 0.025) * 6 : 0;
       ctx.fillStyle = '#15803d';
-      ctx.beginPath();
-      ctx.roundRect(-14 + leg, 8, 11, 14, 4);
-      ctx.roundRect(3 - leg, 8, 11, 14, 4);
-      ctx.fill();
-      // Purple shorts & muscular green torso
-      ctx.fillStyle = '#7e22ce';
-      ctx.beginPath();
-      ctx.roundRect(-18, 2, 36, 11, 4);
-      ctx.fill();
-      ctx.fillStyle = '#22c55e';
-      ctx.beginPath();
-      ctx.roundRect(-22, -12, 44, 18, 10);
-      ctx.fill();
-      // Big Hulk arms
+      ctx.beginPath(); ctx.roundRect(-14 + leg, 8, 11, 14, 4); ctx.roundRect(3 - leg, 8, 11, 14, 4); ctx.fill();
+      ctx.fillStyle = '#7e22ce'; ctx.beginPath(); ctx.roundRect(-18, 2, 36, 11, 4); ctx.fill();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.roundRect(-22, -12, 44, 18, 10); ctx.fill();
       const armY = state.spiking ? -14 : 0;
       ctx.fillStyle = '#16a34a';
-      ctx.beginPath();
-      ctx.arc(-24, -2 + armY, 9, 0, Math.PI * 2);
-      ctx.arc(24, -2 + armY, 9, 0, Math.PI * 2);
-      ctx.fill();
-      // Green head
-      ctx.fillStyle = '#22c55e';
-      ctx.beginPath();
-      ctx.arc(0, -24, 19, 0, Math.PI * 2);
-      ctx.fill();
-      // Front black hair
-      ctx.fillStyle = '#111827';
-      ctx.beginPath();
-      ctx.arc(0, -26, 20, Math.PI, 0);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(-24, -2 + armY, 9, 0, Math.PI * 2); ctx.arc(24, -2 + armY, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.arc(0, -24, 19, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.arc(0, -26, 20, Math.PI, 0); ctx.fill();
       drawExpressionOverlay(ctx, facing * 2.5, -24, -15, state);
       ctx.restore();
     }
 
-    function drawCarrotTransform(ctx, x, y, scale, facing) {
+    /* --- NEW: Three Kingdoms Hero Transformation (나세환 삼국지: 관우 / 장비 / 유비) --- */
+    function drawThreeKingdomsHero(ctx, x, y, scale, facing, state) {
+      const hero = state.heroForm || 'guanyu';
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale * 1.12, scale * 1.12);
+      if (state.diving) { ctx.translate(0, 10); ctx.rotate(facing * 0.7); }
+
+      const auraColors = { guanyu: '#16a34a', zhangfei: '#dc2626', liubei: '#eab308' };
+      ctx.shadowColor = auraColors[hero];
+      ctx.shadowBlur = 16;
+
+      // Robe / Armor
+      ctx.fillStyle = hero === 'guanyu' ? '#15803d' : (hero === 'zhangfei' ? '#1f2937' : '#1d4ed8');
+      ctx.beginPath(); ctx.roundRect(-16, -7, 32, 22, 8); ctx.fill();
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(-16, 4, 32, 4); // Gold belt
+
+      // Head
+      ctx.fillStyle = hero === 'guanyu' ? '#ef4444' : (hero === 'zhangfei' ? '#d97706' : '#fde2c8');
+      ctx.beginPath(); ctx.arc(0, -22, 18, 0, Math.PI * 2); ctx.fill();
+
+      // Headpiece & Beard
+      if (hero === 'guanyu') {
+        ctx.fillStyle = '#15803d';
+        ctx.beginPath(); ctx.roundRect(-17, -42, 34, 14, 5); ctx.fill();
+        ctx.fillStyle = '#facc15'; ctx.fillRect(-17, -32, 34, 3);
+        // Long flowing black beard
+        ctx.fillStyle = '#111827';
+        ctx.beginPath(); ctx.moveTo(-7, -12); ctx.lineTo(0, 12); ctx.lineTo(7, -12); ctx.closePath(); ctx.fill();
+      } else if (hero === 'zhangfei') {
+        ctx.fillStyle = '#111827';
+        ctx.beginPath(); ctx.arc(0, -25, 19, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, -43, 6, 0, Math.PI * 2); ctx.fill();
+        // Fierce spiky beard
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.moveTo(-14, -14); ctx.lineTo(-10, -2); ctx.lineTo(-4, -9);
+        ctx.lineTo(0, 1); ctx.lineTo(4, -9); ctx.lineTo(10, -2); ctx.lineTo(14, -14);
+        ctx.fill();
+      } else {
+        // Liu Bei noble gold crown
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.roundRect(-12, -45, 24, 12, 4); ctx.fill();
+        ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(0, -25, 18.5, Math.PI, 0); ctx.fill();
+      }
+
+      drawExpressionOverlay(ctx, facing * 2.5, -22, -14, state);
+
+      // Weapons!
+      ctx.shadowBlur = 0;
+      if (hero === 'guanyu') {
+        // 청룡언월도 (Green Dragon Crescent Blade)
+        ctx.save(); ctx.translate(facing * 18, -6); ctx.rotate(facing * 0.25);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(-2.5, -36, 5, 58);
+        ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#15803d'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -34); ctx.quadraticCurveTo(facing * 20, -42, facing * 14, -56);
+        ctx.quadraticCurveTo(facing * 4, -46, 0, -48); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      } else if (hero === 'zhangfei') {
+        // 장팔사모 (Serpent Spear)
+        ctx.save(); ctx.translate(facing * 18, -6); ctx.rotate(facing * 0.35);
+        ctx.fillStyle = '#334155'; ctx.fillRect(-2.5, -34, 5, 56);
+        ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(0, -34); ctx.quadraticCurveTo(facing * 6, -42, 0, -50);
+        ctx.quadraticCurveTo(-facing * 6, -56, 0, -64); ctx.stroke();
+        ctx.restore();
+      } else {
+        // 쌍고검 (Twin Swords)
+        [-1, 1].forEach(side => {
+          ctx.save(); ctx.translate(side * 20, -4); ctx.rotate(side * 0.55);
+          ctx.fillStyle = '#facc15'; ctx.fillRect(-5, -2, 10, 4);
+          ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(-2.5, -2); ctx.lineTo(0, -32); ctx.lineTo(2.5, -2); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      // Hero Name Label
+      const names = { guanyu: '관우', zhangfei: '장비', liubei: '유비' };
+      ctx.font = '13px Jua'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#fef08a'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+      ctx.strokeText(names[hero], 0, -52); ctx.fillText(names[hero], 0, -52);
+      ctx.restore();
+    }
+
+    /* --- NEW: Cute Alien from User Drawing + UFO (조수아 외계인 소환) --- */
+    function drawCuteAlien(ctx, x, y, t) {
+      ctx.save();
+      ctx.translate(x, y + Math.sin(t * 7) * 5);
+
+      // Pink sweater with tiny green stars & Christmas tree
+      ctx.fillStyle = '#f4a9a8';
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-18, 20); ctx.lineTo(-14, 0); ctx.lineTo(14, 0); ctx.lineTo(18, 20);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Tiny green stars & tree on sweater
+      ctx.fillStyle = '#65a30d';
+      ctx.beginPath(); ctx.arc(-7, 10, 2.2, 0, Math.PI * 2); ctx.arc(0, 14, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(8, 5); ctx.lineTo(4, 15); ctx.lineTo(12, 15); ctx.closePath(); ctx.fill();
+
+      // Big oval green head
+      ctx.fillStyle = '#a3c995';
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(0, -18, 17, 21, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // TWO small red Santa hats with white pom-poms on top!
+      [-1, 1].forEach(s => {
+        ctx.save();
+        ctx.translate(s * 11, -35);
+        ctx.rotate(s * 0.45);
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.moveTo(-7, 2); ctx.lineTo(0, -14); ctx.lineTo(7, 2); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-7.5, -1, 15, 4);
+        ctx.beginPath(); ctx.arc(0, -15, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      });
+
+      // Huge shiny black eyes with white rims
+      [-7.5, 7.5].forEach(ex => {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.ellipse(ex, -19, 6.8, 7.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.ellipse(ex, -19, 5.2, 6.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(ex - 1.8, -21.5, 1.8, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Cute toothy smile
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath(); ctx.arc(0, -8, 6.5, 0.05 * Math.PI, 0.95 * Math.PI); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(-4, -7.5, 8, 3);
+      ctx.restore();
+    }
+
+    function drawUFO(ctx, x, y, showBeam) {
       ctx.save();
       ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      // Leafy green top
+      if (showBeam) {
+        const g = ctx.createLinearGradient(0, 10, 0, 160);
+        g.addColorStop(0, 'rgba(134, 239, 172, 0.65)');
+        g.addColorStop(1, 'rgba(134, 239, 172, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(-16, 10); ctx.lineTo(-48, 160); ctx.lineTo(48, 160); ctx.lineTo(16, 10); ctx.closePath(); ctx.fill();
+      }
+      // Glass dome
+      ctx.fillStyle = '#bae6fd'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, -4, 18, Math.PI, 0); ctx.fill(); ctx.stroke();
+      // Metallic saucer
+      ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 2, 34, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Blinking lights
+      ['#facc15', '#4ade80', '#f43f5e'].forEach((c, i) => {
+        ctx.fillStyle = c;
+        ctx.beginPath(); ctx.arc(-18 + i * 18, 3, 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    /* --- NEW: Lee Seung-woo (김리윤 전북현대 소환) --- */
+    function drawLeeSeungWoo(ctx, x, y, facing, t) {
+      ctx.save(); ctx.translate(x, y);
+      // Green Jeonbuk Hyundai soccer uniform
+      ctx.fillStyle = '#16a34a';
+      ctx.beginPath(); ctx.roundRect(-14, -6, 28, 19, 7); ctx.fill();
+      ctx.fillStyle = '#14532d'; ctx.fillRect(-14, -6, 28, 5);
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(6, 3, 3, 0, Math.PI * 2); ctx.fill();
+      // Running soccer legs
+      const kick = Math.sin(t * 20) * 6;
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath(); ctx.roundRect(-10 + kick, 11, 7, 11, 3); ctx.roundRect(3 - kick, 11, 7, 11, 3); ctx.fill();
+      // Head & styled hair
+      ctx.fillStyle = '#fde2c8'; ctx.beginPath(); ctx.arc(0, -21, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1c1917';
+      ctx.beginPath();
+      ctx.arc(0, -24, 18, Math.PI, 0);
+      ctx.moveTo(-12, -35); ctx.lineTo(-4, -44); ctx.lineTo(4, -36); ctx.lineTo(12, -43); ctx.lineTo(16, -33);
+      ctx.fill();
+      drawExpressionOverlay(ctx, facing * 2.5, -21, -13, { mood: 'happy' });
+      // Nameplate
+      ctx.font = '13px Jua'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#bbf7d0'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 3;
+      ctx.strokeText('⚽ 이승우', 0, -49); ctx.fillText('⚽ 이승우', 0, -49);
+      ctx.restore();
+    }
+
+    /* --- NEW: Cheerleader Squad (강찬우 응원하기) --- */
+    function drawCheerSquad(ctx, side, t) {
+      const baseX = side === 1 ? 105 : GW - 105;
+      const offsets = [-46, 0, 46];
+      offsets.forEach((ox, idx) => {
+        const cx = baseX + ox;
+        const bounce = Math.abs(Math.sin(t * 10 + idx)) * 10;
+        const cy = GROUND_Y - 18 - bounce;
+        ctx.save(); ctx.translate(cx, cy);
+        // Cheer uniform
+        ctx.fillStyle = idx === 1 ? '#ef4444' : '#f43f5e';
+        ctx.beginPath(); ctx.roundRect(-10, -4, 20, 16, 6); ctx.fill();
+        ctx.fillStyle = '#fde2c8'; ctx.beginPath(); ctx.arc(0, -14, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(0, -17, 11.5, Math.PI, 0); ctx.fill();
+        // Pom-poms waving
+        const wave = Math.sin(t * 14 + idx) * 6;
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath(); ctx.arc(-14, -8 + wave, 6.5, 0, Math.PI * 2); ctx.arc(14, -8 - wave, 6.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+      // Floating speech bubble: 강찬우! 강찬우!
+      ctx.save();
+      ctx.translate(baseX, GROUND_Y - 76 - Math.sin(t * 6) * 5);
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.roundRect(-78, -20, 156, 34, 14); ctx.fill(); ctx.stroke();
+      ctx.font = '18px Jua'; ctx.textAlign = 'center'; ctx.fillStyle = '#dc2626';
+      ctx.fillText('📣 강찬우! 강찬우!', 0, 3);
+      ctx.restore();
+    }
+
+    function drawCarrotTransform(ctx, x, y, scale, facing) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
       ctx.fillStyle = '#16a34a';
       ctx.beginPath();
       ctx.ellipse(-8, -42, 5, 13, -0.35, 0, Math.PI * 2);
       ctx.ellipse(0, -45, 5, 15, 0, 0, Math.PI * 2);
       ctx.ellipse(8, -42, 5, 13, 0.35, 0, Math.PI * 2);
       ctx.fill();
-      // Giant orange carrot
       ctx.fillStyle = '#f97316';
-      ctx.beginPath();
-      ctx.moveTo(-20, -32);
-      ctx.quadraticCurveTo(0, -38, 20, -32);
-      ctx.lineTo(4, 22);
-      ctx.quadraticCurveTo(0, 26, -4, 22);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-20, -32); ctx.quadraticCurveTo(0, -38, 20, -32);
+      ctx.lineTo(4, 22); ctx.quadraticCurveTo(0, 26, -4, 22); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(-5 + facing * 2, -16, 2.6, 0, Math.PI * 2);
-      ctx.arc(5 + facing * 2, -16, 2.6, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(-5 + facing * 2, -16, 2.6, 0, Math.PI * 2); ctx.arc(5 + facing * 2, -16, 2.6, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
     function drawCherryTomatoTransform(ctx, x, y, scale, facing) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      ctx.fillStyle = '#e11d48';
-      ctx.beginPath();
-      ctx.arc(0, -8, 26, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      ctx.beginPath();
-      ctx.ellipse(-9, -18, 6, 4, -0.5, 0, Math.PI * 2);
-      ctx.fill();
-      // Green calyx
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(0, -8, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(-9, -18, 6, 4, -0.5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#16a34a';
-      ctx.beginPath();
-      ctx.moveTo(0, -34); ctx.lineTo(-10, -28); ctx.lineTo(-3, -29);
-      ctx.lineTo(0, -40); ctx.lineTo(3, -29); ctx.lineTo(10, -28);
-      ctx.closePath();
-      ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, -34); ctx.lineTo(-10, -28); ctx.lineTo(-3, -29);
+      ctx.lineTo(0, -40); ctx.lineTo(3, -29); ctx.lineTo(10, -28); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(-6 + facing * 2, -10, 2.7, 0, Math.PI * 2);
-      ctx.arc(6 + facing * 2, -10, 2.7, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(-6 + facing * 2, -10, 2.7, 0, Math.PI * 2); ctx.arc(6 + facing * 2, -10, 2.7, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
     function drawMiniBrother(ctx, x, y, scale = 1, facing = 1) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      ctx.fillStyle = '#3b82f6';
-      ctx.beginPath(); ctx.roundRect(-11, -4, 22, 18, 6); ctx.fill();
-      ctx.fillStyle = '#fde2c8';
-      ctx.beginPath(); ctx.arc(0, -17, 13, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#1e293b';
-      ctx.beginPath(); ctx.arc(0, -20, 14, Math.PI, 0); ctx.fill();
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.roundRect(-11, -4, 22, 18, 6); ctx.fill();
+      ctx.fillStyle = '#fde2c8'; ctx.beginPath(); ctx.arc(0, -17, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(0, -20, 14, Math.PI, 0); ctx.fill();
       ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(-4 + facing * 2, -17, 2.1, 0, Math.PI * 2);
-      ctx.arc(4 + facing * 2, -17, 2.1, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(-4 + facing * 2, -17, 2.1, 0, Math.PI * 2); ctx.arc(4 + facing * 2, -17, 2.1, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
     function drawOlderSister(ctx, x, y, scale = 1, facing = 1, shouting = false) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-      ctx.fillStyle = '#4a2c1d';
-      ctx.beginPath(); ctx.roundRect(-19, -36, 38, 40, 12); ctx.fill();
-      ctx.fillStyle = '#ec4899';
-      ctx.beginPath(); ctx.roundRect(-13, -5, 26, 20, 8); ctx.fill();
-      ctx.fillStyle = '#ffe8d6';
-      ctx.beginPath(); ctx.arc(0, -21, 17, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#4a2c1d';
-      ctx.beginPath(); ctx.arc(0, -24, 18, Math.PI, 0); ctx.fill();
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      ctx.fillStyle = '#4a2c1d'; ctx.beginPath(); ctx.roundRect(-19, -36, 38, 40, 12); ctx.fill();
+      ctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.roundRect(-13, -5, 26, 20, 8); ctx.fill();
+      ctx.fillStyle = '#ffe8d6'; ctx.beginPath(); ctx.arc(0, -21, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#4a2c1d'; ctx.beginPath(); ctx.arc(0, -24, 18, Math.PI, 0); ctx.fill();
       const eo = facing * 2.2;
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(-5 + eo, -21, 2.4, 0, Math.PI * 2);
-      ctx.arc(5 + eo, -21, 2.4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-5 + eo, -21, 2.4, 0, Math.PI * 2); ctx.arc(5 + eo, -21, 2.4, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = shouting ? '#dc2626' : '#7c2d12';
-      ctx.beginPath();
-      ctx.arc(eo, -13, shouting ? 5.2 : 2.4, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(eo, -13, shouting ? 5.2 : 2.4, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
     function drawPuppy(ctx, x, y, dir, t) {
-      ctx.save();
-      ctx.translate(x, y + Math.sin(t * 14) * 2);
-      ctx.scale(dir, 1);
-      ctx.fillStyle = '#d97706';
-      ctx.beginPath(); ctx.ellipse(0, 0, 16, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(x, y + Math.sin(t * 14) * 2); ctx.scale(dir, 1);
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.ellipse(0, 0, 16, 10, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(13, -7, 9, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#78350f';
-      ctx.beginPath(); ctx.ellipse(9, -6, 3.5, 7, 0.3, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath(); ctx.arc(17, -9, 1.8, 0, Math.PI * 2); ctx.arc(21, -6, 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.ellipse(9, -6, 3.5, 7, 0.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(17, -9, 1.8, 0, Math.PI * 2); ctx.arc(21, -6, 2, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
     function drawChibi(ctx, st, x, y, scale = 1, facing = 1, state = {}) {
       if (!st) return;
 
-      // Active transformations
       if (state.activeSkill === 'carrot_hit') { drawCarrotTransform(ctx, x, y, scale, facing); return; }
       if (state.activeSkill === 'cherry_tomato') { drawCherryTomatoTransform(ctx, x, y, scale, facing); return; }
       if (state.activeSkill === 'hulk_yeseo') { drawHulkYeseo(ctx, x, y, scale, facing, state); return; }
+      if (state.activeSkill === 'three_kingdoms') { drawThreeKingdomsHero(ctx, x, y, scale, facing, state); return; }
 
-      // Mole burrowed state
       if (state.burrowed) {
-        ctx.save();
-        ctx.translate(x, GROUND_Y);
-        ctx.fillStyle = '#78350f';
-        ctx.beginPath(); ctx.ellipse(0, 2, 28, 10, 0, Math.PI, 0); ctx.fill();
-        ctx.fillStyle = '#92400e';
-        ctx.beginPath(); ctx.ellipse(0, 2, 18, 6, 0, Math.PI, 0); ctx.fill();
-        ctx.font = '18px sans-serif';
-        ctx.textAlign = 'center';
+        ctx.save(); ctx.translate(x, GROUND_Y);
+        ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.ellipse(0, 2, 28, 10, 0, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.ellipse(0, 2, 18, 6, 0, Math.PI, 0); ctx.fill();
+        ctx.font = '18px sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('🐹', 0, -6 + Math.sin(Date.now() * 0.04) * 3);
-        ctx.restore();
-        return;
+        ctx.restore(); return;
       }
 
-      // Custom species characters
       if (st.customType === 'peter_rabbit') { drawPeterRabbit(ctx, x, y, scale, facing, state); return; }
       if (st.customType === 'mandu') { drawMandu(ctx, x, y, scale, facing, state); return; }
       if (st.customType === 'chopsticks') { drawChopsticks(ctx, x, y, scale, facing, state); return; }
       if (st.customType === 'cat') { drawWhiteCat(ctx, x, y, scale, facing, state); return; }
 
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
 
-      const isDancing = state.activeSkill === 'dance_time';
-      if (isDancing) {
+      if (state.activeSkill === 'dance_time') {
         const sway = Math.sin(Date.now() * 0.018) * 0.2;
-        ctx.rotate(sway);
-        ctx.translate(0, -Math.abs(Math.sin(Date.now() * 0.018)) * 6);
+        ctx.rotate(sway); ctx.translate(0, -Math.abs(Math.sin(Date.now() * 0.018)) * 6);
       } else if (state.stunned) {
-        ctx.translate(0, 12);
-        ctx.rotate(facing * 1.15);
+        ctx.translate(0, 12); ctx.rotate(facing * 1.15);
       } else if (state.diving) {
-        ctx.translate(0, 10);
-        ctx.rotate(facing * 0.72);
+        ctx.translate(0, 10); ctx.rotate(facing * 0.72);
       }
 
       // Back hair
       ctx.fillStyle = st.hairColor || '#1f2937';
-      if (st.hair === 'long') {
-        ctx.beginPath(); ctx.roundRect(-20, -34, 40, 38, 12); ctx.fill();
-      } else if (st.hair === 'bob') {
-        ctx.beginPath(); ctx.roundRect(-20, -32, 40, 26, 12); ctx.fill();
-      } else if (st.hair === 'pigtails') {
-        ctx.beginPath();
-        ctx.arc(-20, -18, 9, 0, Math.PI * 2);
-        ctx.arc(20, -18, 9, 0, Math.PI * 2);
-        ctx.fill();
+      if (st.hair === 'long') { ctx.beginPath(); ctx.roundRect(-20, -34, 40, 38, 12); ctx.fill(); }
+      else if (st.hair === 'bob') { ctx.beginPath(); ctx.roundRect(-20, -32, 40, 26, 12); ctx.fill(); }
+      else if (st.hair === 'pigtails') {
+        ctx.beginPath(); ctx.arc(-20, -18, 9, 0, Math.PI * 2); ctx.arc(20, -18, 9, 0, Math.PI * 2); ctx.fill();
       } else if (st.hair === 'twinbuns') {
-        ctx.beginPath();
-        ctx.arc(-16, -37, 8, 0, Math.PI * 2);
-        ctx.arc(16, -37, 8, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(-16, -37, 8, 0, Math.PI * 2); ctx.arc(16, -37, 8, 0, Math.PI * 2); ctx.fill();
       } else if (st.hair === 'ponytail') {
-        ctx.beginPath();
-        ctx.ellipse(-facing * 18, -22, 8, 15, facing * 0.35, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-facing * 18, -22, 8, 15, facing * 0.35, 0, Math.PI * 2); ctx.fill();
       } else if (st.hair === 'braid') {
         for (let i = 0; i < 4; i++) {
-          ctx.beginPath();
-          ctx.arc(-facing * 14, -14 + i * 7, 5.5 - i * 0.6, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(-facing * 14, -14 + i * 7, 5.5 - i * 0.6, 0, Math.PI * 2); ctx.fill();
         }
       }
 
       // Legs
       const legSwing = state.moving ? Math.sin(Date.now() * 0.025) * 5 : 0;
       ctx.fillStyle = '#334155';
-      ctx.beginPath();
-      ctx.roundRect(-11 + legSwing, 8, 8, 12, 3);
-      ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-11 + legSwing, 8, 8, 12, 3); ctx.fill();
       if (st.legCast) {
-        // White cast on right leg for 신예서
-        ctx.fillStyle = '#ffffff';
-        ctx.strokeStyle = '#94a3b8';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(2 - legSwing, 6, 11, 15, 4);
-        ctx.fill();
-        ctx.stroke();
+        ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(2 - legSwing, 6, 11, 15, 4); ctx.fill(); ctx.stroke();
       } else {
-        ctx.beginPath();
-        ctx.roundRect(3 - legSwing, 8, 8, 12, 3);
-        ctx.fill();
+        ctx.beginPath(); ctx.roundRect(3 - legSwing, 8, 8, 12, 3); ctx.fill();
       }
 
-      // Shirt / Jersey
+      // Shirt
       ctx.fillStyle = st.shirt || '#3b82f6';
-      ctx.beginPath();
-      ctx.roundRect(-15, -7, 30, 19, 8);
-      ctx.fill();
+      ctx.beginPath(); ctx.roundRect(-15, -7, 30, 19, 8); ctx.fill();
 
-      // Custom jersey logos
       if (st.jersey === 'nike') {
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(-6, 1); ctx.quadraticCurveTo(-1, 6, 8, -1);
-        ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(-6, 1); ctx.quadraticCurveTo(-1, 6, 8, -1); ctx.stroke();
       } else if (st.jersey === 'adidas') {
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-13, -6, 2.4, 16);
-        ctx.fillRect(-9, -6, 2.4, 16);
-        ctx.fillRect(-5, -6, 2.4, 16);
+        ctx.fillRect(-13, -6, 2.4, 16); ctx.fillRect(-9, -6, 2.4, 16); ctx.fillRect(-5, -6, 2.4, 16);
       } else if (st.jersey === 'jeonbuk') {
-        ctx.fillStyle = '#14532d';
-        ctx.fillRect(-15, -7, 30, 5);
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath(); ctx.arc(7, 2, 3.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#14532d'; ctx.fillRect(-15, -7, 30, 5);
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(7, 2, 3.5, 0, Math.PI * 2); ctx.fill();
       } else if (st.jersey === 'navy_baseball') {
-        ctx.strokeStyle = '#ffffff';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(0, -7); ctx.lineTo(0, 12);
-        ctx.moveTo(-14, -1); ctx.lineTo(14, -1);
-        ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(0, 12); ctx.moveTo(-14, -1); ctx.lineTo(14, -1); ctx.stroke();
       } else {
-        ctx.fillStyle = st.accent || '#ffffff';
-        ctx.fillRect(-6, -2, 12, 5);
+        ctx.fillStyle = st.accent || '#ffffff'; ctx.fillRect(-6, -2, 12, 5);
       }
 
       // Arms
       const armY = state.spiking ? -12 : 0;
       ctx.fillStyle = st.skin || '#fde2c8';
-      ctx.beginPath();
-      ctx.arc(-17, 1 + armY, 5, 0, Math.PI * 2);
-      ctx.arc(17, 1 + armY, 5, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(-17, 1 + armY, 5, 0, Math.PI * 2); ctx.arc(17, 1 + armY, 5, 0, Math.PI * 2); ctx.fill();
 
-      // Held skill props
+      // Held skill props (Baduk board, Baseball bat, T-ball bat)
       if (state.activeSkill === 'baduk_king') {
-        ctx.fillStyle = '#eab308';
-        ctx.strokeStyle = '#713f12';
-        ctx.lineWidth = 2;
-        ctx.fillRect(facing * 12 - 14, -22, 28, 22);
-        ctx.strokeRect(facing * 12 - 14, -22, 28, 22);
-      } else if (state.activeSkill === 'home_run') {
+        ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#713f12'; ctx.lineWidth = 2;
+        ctx.fillRect(facing * 12 - 14, -22, 28, 22); ctx.strokeRect(facing * 12 - 14, -22, 28, 22);
+      } else if (state.activeSkill === 'home_run' || state.activeSkill === 'tball_hyunwoo' || state.tballHolding) {
         ctx.save();
         ctx.translate(facing * 16, -4);
-        ctx.rotate(facing * -0.7);
+        const swingAng = state.tballHolding ? -facing * 1.15 : facing * -0.65;
+        ctx.rotate(swingAng);
         ctx.fillStyle = '#b45309';
-        ctx.beginPath(); ctx.roundRect(-3, -34, 7, 36, 3); ctx.fill();
-        ctx.restore();
-      } else if (state.activeSkill === 'bro_bat') {
-        ctx.save();
-        ctx.translate(facing * 20, -6);
-        ctx.rotate(facing * 0.9);
-        drawMiniBrother(ctx, 0, -14, 0.72, facing);
+        ctx.beginPath(); ctx.roundRect(-3, -36, 7, 38, 3); ctx.fill();
         ctx.restore();
       }
 
       // Head
       ctx.fillStyle = st.skin || '#fde2c8';
-      ctx.beginPath();
-      ctx.arc(0, -21, 18, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -21, 18, 0, Math.PI * 2); ctx.fill();
 
       // Front Hair
       ctx.fillStyle = st.hairColor || '#1f2937';
       if (st.hair === 'bald') {
-        // Shiny bald head highlight for 송준호
         ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
-        ctx.beginPath();
-        ctx.ellipse(-6, -31, 5.5, 3, -0.45, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-6, -31, 5.5, 3, -0.45, 0, Math.PI * 2); ctx.fill();
       } else if (st.hair === 'bagaji') {
-        // Bowl cut for 박상원
-        ctx.beginPath();
-        ctx.arc(0, -23, 19.5, Math.PI, 0);
-        ctx.lineTo(19.5, -21);
-        ctx.lineTo(-19.5, -21);
-        ctx.closePath();
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -23, 19.5, Math.PI, 0); ctx.lineTo(19.5, -21); ctx.lineTo(-19.5, -21); ctx.closePath(); ctx.fill();
       } else if (st.hair === 'cap') {
         ctx.fillStyle = st.capColor || '#111827';
-        ctx.beginPath();
-        ctx.arc(0, -24, 19, Math.PI, 0);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -24, 19, Math.PI, 0); ctx.fill();
         ctx.fillRect(-19, -25, 38 + facing * 7, 5);
       } else if (st.hair === 'spiky') {
-        ctx.beginPath();
-        ctx.arc(0, -24, 18.5, Math.PI, 0);
+        ctx.beginPath(); ctx.arc(0, -24, 18.5, Math.PI, 0);
         ctx.moveTo(-14, -36); ctx.lineTo(-8, -46); ctx.lineTo(-2, -37);
-        ctx.lineTo(4, -47); ctx.lineTo(10, -36); ctx.lineTo(16, -42);
-        ctx.fill();
+        ctx.lineTo(4, -47); ctx.lineTo(10, -36); ctx.lineTo(16, -42); ctx.fill();
       } else if (st.hair === 'curly') {
         for (let a = -15; a <= 15; a += 7) {
-          ctx.beginPath();
-          ctx.arc(a, -36 + Math.abs(a) * 0.25, 7, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(a, -36 + Math.abs(a) * 0.25, 7, 0, Math.PI * 2); ctx.fill();
         }
       } else {
-        ctx.beginPath();
-        ctx.arc(0, -24, 18.8, Math.PI, 0);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -24, 18.8, Math.PI, 0); ctx.fill();
       }
 
-      // Accessories
-      if (st.acc === 'headband') {
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(-18, -30, 36, 4.5);
-      } else if (st.acc === 'ribbon') {
-        ctx.fillStyle = '#f43f5e';
-        ctx.beginPath();
-        ctx.arc(12, -35, 4.5, 0, Math.PI * 2);
-        ctx.arc(18, -32, 4.5, 0, Math.PI * 2);
-        ctx.fill();
+      if (st.acc === 'headband') { ctx.fillStyle = '#ef4444'; ctx.fillRect(-18, -30, 36, 4.5); }
+      else if (st.acc === 'ribbon') {
+        ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(12, -35, 4.5, 0, Math.PI * 2); ctx.arc(18, -32, 4.5, 0, Math.PI * 2); ctx.fill();
       } else if (st.acc === 'starclip') {
-        ctx.fillStyle = '#facc15';
-        ctx.beginPath(); ctx.arc(11, -30, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(11, -30, 4, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Expression
       drawExpressionOverlay(ctx, facing * 2.5, -21, -14, state);
 
       if (st.acc === 'glasses') {
-        ctx.strokeStyle = '#1e293b';
-        ctx.lineWidth = 1.8;
-        ctx.strokeRect(-11 + facing * 2, -25, 9, 7);
-        ctx.strokeRect(2 + facing * 2, -25, 9, 7);
+        ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+        ctx.strokeRect(-11 + facing * 2, -25, 9, 7); ctx.strokeRect(2 + facing * 2, -25, 9, 7);
       }
 
-      // Pig ears & snout overlay for 박상원 꿀꿀돼지
       if (state.activeSkill === 'pig_eat' || state.swallowedBall) {
         ctx.fillStyle = '#f472b6';
-        ctx.beginPath();
-        ctx.ellipse(-14, -37, 6, 8, -0.4, 0, Math.PI * 2);
-        ctx.ellipse(14, -37, 6, 8, 0.4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#f9a8d4';
-        ctx.beginPath();
-        ctx.ellipse(facing * 2.5, -16, 7.5, 5.2, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#be185d';
-        ctx.beginPath();
-        ctx.arc(facing * 2.5 - 2.5, -16, 1.4, 0, Math.PI * 2);
-        ctx.arc(facing * 2.5 + 2.5, -16, 1.4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.ellipse(-14, -37, 6, 8, -0.4, 0, Math.PI * 2); ctx.ellipse(14, -37, 6, 8, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f9a8d4'; ctx.beginPath(); ctx.ellipse(facing * 2.5, -16, 7.5, 5.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#be185d'; ctx.beginPath(); ctx.arc(facing * 2.5 - 2.5, -16, 1.4, 0, Math.PI * 2); ctx.arc(facing * 2.5 + 2.5, -16, 1.4, 0, Math.PI * 2); ctx.fill();
       }
 
       ctx.restore();
@@ -1954,59 +1814,31 @@
       ctx.translate(x, y + Math.sin(t * 4) * 5);
       if (resting) ctx.globalAlpha = 0.65;
 
-      // White flapping angel wings
       const flap = Math.sin(t * 10) * 0.25;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-      ctx.shadowColor = '#fde047';
-      ctx.shadowBlur = 14;
-      ctx.save(); ctx.rotate(-0.35 + flap);
-      ctx.beginPath(); ctx.ellipse(-26, -12, 22, 10, -0.2, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-      ctx.save(); ctx.rotate(0.35 - flap);
-      ctx.beginPath(); ctx.ellipse(26, -12, 22, 10, 0.2, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
+      ctx.shadowColor = '#fde047'; ctx.shadowBlur = 14;
+      ctx.save(); ctx.rotate(-0.35 + flap); ctx.beginPath(); ctx.ellipse(-26, -12, 22, 10, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.rotate(0.35 - flap); ctx.beginPath(); ctx.ellipse(26, -12, 22, 10, 0.2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
 
-      // Golden halo
-      ctx.strokeStyle = '#facc15';
-      ctx.lineWidth = 3.5;
-      ctx.beginPath();
-      ctx.ellipse(0, -47, 15, 4.5, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.ellipse(0, -47, 15, 4.5, 0, 0, Math.PI * 2); ctx.stroke();
 
-      // White teacher shirt & tie
       ctx.shadowBlur = 0;
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.roundRect(-14, -6, 28, 22, 8); ctx.fill();
-      ctx.fillStyle = '#2563eb';
-      ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(-3.5, 9); ctx.lineTo(0, 13); ctx.lineTo(3.5, 9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-14, -6, 28, 22, 8); ctx.fill();
+      ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(-3.5, 9); ctx.lineTo(0, 13); ctx.lineTo(3.5, 9); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#fde2c8'; ctx.beginPath(); ctx.arc(0, -22, 17, 0, Math.PI * 2); ctx.fill();
 
-      // Handsome head
-      ctx.fillStyle = '#fde2c8';
-      ctx.beginPath(); ctx.arc(0, -22, 17, 0, Math.PI * 2); ctx.fill();
-
-      // Short neat curly/permed hair (단정한 짧은 뽀글머리)
       ctx.fillStyle = '#292524';
       const curls = [[-14,-28],[-9,-34],[-3,-37],[3,-37],[9,-34],[14,-28],[-15,-22],[15,-22]];
-      curls.forEach(([cx, cy]) => {
-        ctx.beginPath(); ctx.arc(cx, cy, 6.2, 0, Math.PI * 2); ctx.fill();
-      });
+      curls.forEach(([cx, cy]) => { ctx.beginPath(); ctx.arc(cx, cy, 6.2, 0, Math.PI * 2); ctx.fill(); });
 
-      // Gentle handsome smile
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath(); ctx.arc(-5.5, -22, 2.3, 0, Math.PI * 2); ctx.arc(5.5, -22, 2.3, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#7c2d12';
-      ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(0, -16, 4.2, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-5.5, -22, 2.3, 0, Math.PI * 2); ctx.arc(5.5, -22, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(0, -16, 4.2, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
 
-      // Nameplate
-      ctx.font = '13px Jua';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#fef08a';
-      ctx.strokeStyle = '#78350f';
-      ctx.lineWidth = 3;
+      ctx.font = '13px Jua'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#fef08a'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
       const label = resting ? '계영일 선생님' : '✨ 계영일 선생님 ✨';
-      ctx.strokeText(label, 0, 32);
-      ctx.fillText(label, 0, 32);
+      ctx.strokeText(label, 0, 32); ctx.fillText(label, 0, 32);
       ctx.restore();
     }
 
@@ -2018,7 +1850,7 @@
     }
 
     /* =========================================================================
-       4. APP STATE, NAVIGATION & CHARACTER SELECT
+       4. APP STATE, NAVIGATION, PWA & CHARACTER SELECT
        ========================================================================= */
     let currentScreen = 'opening';
     let gameMode = '1P';
@@ -2026,11 +1858,12 @@
     let aiDifficulty = 'normal';
     let activeSlot = 1;
     let sel1 = 0;
-    let sel2 = 1;
+    let sel2 = 19; // 조수아 기본 대결 추천
     let paused = false;
     let matchOver = false;
     let touchEnabled = false;
     let rotateDismissed = false;
+    let deferredInstallPrompt = null;
 
     function isCoarseMobile() {
       return window.matchMedia('(pointer: coarse) and (hover: none)').matches &&
@@ -2044,8 +1877,7 @@
     }
 
     function updateTouchControlsVisibility() {
-      const tc = document.getElementById('touch-controls');
-      tc.classList.toggle('show', currentScreen === 'game' && touchEnabled);
+      document.getElementById('touch-controls').classList.toggle('show', currentScreen === 'game' && touchEnabled);
     }
 
     function showScreen(name) {
@@ -2080,36 +1912,20 @@
         card.className = 'c-card';
         card.dataset.id = st.id;
 
-        const t1 = document.createElement('span');
-        t1.className = 'pick-tag t1';
-        t1.textContent = '1P';
-        const t2 = document.createElement('span');
-        t2.className = 'pick-tag t2';
-        t2.textContent = gameMode === '1P' ? 'AI' : '2P';
+        const t1 = document.createElement('span'); t1.className = 'pick-tag t1'; t1.textContent = '1P';
+        const t2 = document.createElement('span'); t2.className = 'pick-tag t2'; t2.textContent = gameMode === '1P' ? 'AI' : '2P';
 
-        const cv = document.createElement('canvas');
-        cv.width = 68;
-        cv.height = 68;
+        const cv = document.createElement('canvas'); cv.width = 68; cv.height = 68;
         drawAvatarToCanvas(cv, st, 0.98);
 
-        const nm = document.createElement('div');
-        nm.className = 'c-name';
-        nm.textContent = st.name;
-
-        const skEl = document.createElement('div');
-        skEl.className = 'c-sk';
-        skEl.textContent = `${sk.icon} ${sk.name}`;
+        const nm = document.createElement('div'); nm.className = 'c-name'; nm.textContent = st.name;
+        const skEl = document.createElement('div'); skEl.className = 'c-sk'; skEl.textContent = `${sk.icon} ${sk.name}`;
 
         card.append(t1, t2, cv, nm, skEl);
         card.addEventListener('click', () => {
           Sound.bounce();
-          if (activeSlot === 1) {
-            sel1 = st.id;
-            activeSlot = 2;
-          } else {
-            sel2 = st.id;
-            activeSlot = 1;
-          }
+          if (activeSlot === 1) { sel1 = st.id; activeSlot = 2; }
+          else { sel2 = st.id; activeSlot = 1; }
           updateSelectPreviews();
         });
         grid.appendChild(card);
@@ -2140,10 +1956,8 @@
       };
       renderSide(1, sel1);
       renderSide(2, sel2);
-
       document.getElementById('p-card-1').classList.toggle('selecting', activeSlot === 1);
       document.getElementById('p-card-2').classList.toggle('selecting', activeSlot === 2);
-
       document.querySelectorAll('.c-card').forEach(el => {
         const id = Number(el.dataset.id);
         el.classList.toggle('picked-1', id === sel1);
@@ -2165,49 +1979,26 @@
 
     function toggleFullscreen() {
       try {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen?.();
-        } else {
-          document.exitFullscreen?.();
-        }
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
       } catch (e) {}
     }
 
-    let deferredInstallPrompt = null;
-
     function setupWebAppExperience() {
       try {
-        // Generate a crisp 512x512 volleyball app icon via Canvas & Blob URL
         const ic = document.createElement('canvas');
-        ic.width = 512;
-        ic.height = 512;
+        ic.width = 512; ic.height = 512;
         const ictx = ic.getContext('2d');
-
         const bg = ictx.createLinearGradient(0, 0, 0, 512);
-        bg.addColorStop(0, '#38bdf8');
-        bg.addColorStop(1, '#1d4ed8');
+        bg.addColorStop(0, '#38bdf8'); bg.addColorStop(1, '#1d4ed8');
         ictx.fillStyle = bg;
-        ictx.beginPath();
-        ictx.roundRect(0, 0, 512, 512, 112);
-        ictx.fill();
-
-        // Sparkles
-        ictx.fillStyle = '#fef08a';
-        [[96, 98, 16], [420, 116, 12], [112, 412, 10], [404, 396, 15]].forEach(([sx, sy, sr]) => {
-          ictx.beginPath();
-          ictx.arc(sx, sy, sr, 0, Math.PI * 2);
-          ictx.fill();
-        });
-
-        // Cute volleyball in center
+        ictx.beginPath(); ictx.roundRect(0, 0, 512, 512, 112); ictx.fill();
         drawVolleyball(ictx, 256, 256, 162, -0.35, null);
-
         ic.toBlob((blob) => {
           if (!blob) return;
           const iconUrl = URL.createObjectURL(blob);
           const appleLink = document.getElementById('apple-icon-link');
           if (appleLink) appleLink.href = iconUrl;
-
           const manifest = {
             name: '빛나국 배구왕',
             short_name: '빛나국 배구왕',
@@ -2216,9 +2007,7 @@
             orientation: 'landscape',
             background_color: '#38bdf8',
             theme_color: '#38bdf8',
-            icons: [
-              { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
+            icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
           };
           const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
           const mLink = document.getElementById('pwa-manifest-link');
@@ -2248,7 +2037,7 @@
 
     function handleKey(e, isDown) {
       const code = e.code;
-      if (['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+      if (['Tab', 'ShiftLeft', 'Insert', 'Home', 'Numpad4', 'Numpad6', 'Numpad8', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
         e.preventDefault();
       }
       if (code === 'Escape' && isDown && currentScreen === 'game' && !matchOver) {
@@ -2256,13 +2045,11 @@
         return;
       }
 
-      // 1P Controls: A/D move, W jump, ShiftLeft/Tab skill, CapsLock dive/spike
       if (code === 'KeyA') keyState.p1.left = isDown;
       if (code === 'KeyD') keyState.p1.right = isDown;
       if (code === 'KeyW') keyState.p1.jump = isDown;
       if (code === 'ShiftLeft' || code === 'Tab') keyState.p1.skill = isDown;
       if (code === 'CapsLock') {
-        // Safely pulse CapsLock so OS toggle behavior never leaves spike stuck
         if (isDown) {
           keyState.p1.spike = true;
           clearTimeout(capsPulseTimer);
@@ -2272,7 +2059,6 @@
         }
       }
 
-      // 2P Controls: Numpad 4/6 move, 8 jump, Insert/Numpad0 skill, Home/Numpad7 dive/spike (+ Arrow fallback)
       if (code === 'Numpad4' || code === 'ArrowLeft') keyState.p2.left = isDown;
       if (code === 'Numpad6' || code === 'ArrowRight') keyState.p2.right = isDown;
       if (code === 'Numpad8' || code === 'ArrowUp') keyState.p2.jump = isDown;
@@ -2288,15 +2074,10 @@
 
       const updateJoy = (clientX, clientY) => {
         const rect = joyBase.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        let dx = clientX - cx;
-        let dy = clientY - cy;
+        let dx = clientX - (rect.left + rect.width / 2);
+        let dy = clientY - (rect.top + rect.height / 2);
         const dist = Math.hypot(dx, dy);
-        if (dist > maxDist) {
-          dx = (dx / dist) * maxDist;
-          dy = (dy / dist) * maxDist;
-        }
+        if (dist > maxDist) { dx = (dx / dist) * maxDist; dy = (dy / dist) * maxDist; }
         joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
         touchState.p1.left = dx < -12;
         touchState.p1.right = dx > 12;
@@ -2312,35 +2093,20 @@
       joyBase.addEventListener('touchstart', (e) => {
         e.preventDefault();
         for (const t of e.changedTouches) {
-          if (joyTouchId === null) {
-            joyTouchId = t.identifier;
-            updateJoy(t.clientX, t.clientY);
-            break;
-          }
+          if (joyTouchId === null) { joyTouchId = t.identifier; updateJoy(t.clientX, t.clientY); break; }
         }
       }, { passive: false });
-
       joyBase.addEventListener('touchmove', (e) => {
         e.preventDefault();
         for (const t of e.changedTouches) {
-          if (t.identifier === joyTouchId) {
-            updateJoy(t.clientX, t.clientY);
-            break;
-          }
+          if (t.identifier === joyTouchId) { updateJoy(t.clientX, t.clientY); break; }
         }
       }, { passive: false });
-
       joyBase.addEventListener('touchend', (e) => {
         e.preventDefault();
-        for (const t of e.changedTouches) {
-          if (t.identifier === joyTouchId) resetJoy();
-        }
+        for (const t of e.changedTouches) if (t.identifier === joyTouchId) resetJoy();
       }, { passive: false });
-
-      joyBase.addEventListener('touchcancel', (e) => {
-        e.preventDefault();
-        resetJoy();
-      }, { passive: false });
+      joyBase.addEventListener('touchcancel', (e) => { e.preventDefault(); resetJoy(); }, { passive: false });
 
       const bindBtn = (id, prop) => {
         const el = document.getElementById(id);
@@ -2356,11 +2122,7 @@
         const release = (e) => {
           e.preventDefault();
           for (const t of e.changedTouches) {
-            if (t.identifier === activeId) {
-              activeId = null;
-              touchState.p1[prop] = false;
-              el.classList.remove('pressed');
-            }
+            if (t.identifier === activeId) { activeId = null; touchState.p1[prop] = false; el.classList.remove('pressed'); }
           }
         };
         el.addEventListener('touchend', release, { passive: false });
@@ -2398,25 +2160,20 @@
         student: st,
         x: slot === 1 ? 220 : GW - 220,
         y: GROUND_Y - 22,
-        vx: 0,
-        vy: 0,
-        baseRadius: 36,
-        radius: 36,
+        vx: 0, vy: 0,
+        baseRadius: 36, radius: 36,
         facing: slot === 1 ? 1 : -1,
         onGround: true,
-        diving: false,
-        diveTimer: 0,
-        spikeAnim: 0,
-        spikeCD: 0,
+        diving: false, diveTimer: 0,
+        spikeAnim: 0, spikeCD: 0,
         stunTimer: 0,
         skillGauge: 35,
-        activeSkill: null,
-        skillTimer: 0,
+        activeSkill: null, skillTimer: 0,
         nextHitBuff: null,
-        swallowedBall: false,
-        swallowTimer: 0,
-        burrowed: false,
-        burrowTimer: 0
+        heroForm: null,
+        swallowedBall: false, swallowTimer: 0,
+        tballHolding: false, tballTimer: 0,
+        burrowed: false, burrowTimer: 0
       };
     }
 
@@ -2424,26 +2181,15 @@
       [p1, p2].forEach(pl => {
         pl.x = pl.slot === 1 ? 220 : GW - 220;
         pl.y = GROUND_Y - 22;
-        pl.vx = 0;
-        pl.vy = 0;
+        pl.vx = 0; pl.vy = 0;
         pl.onGround = true;
-        pl.diving = false;
-        pl.diveTimer = 0;
+        pl.diving = false; pl.diveTimer = 0;
         pl.stunTimer = 0;
-        pl.swallowedBall = false;
-        pl.swallowTimer = 0;
-        pl.burrowed = false;
-        pl.burrowTimer = 0;
+        pl.swallowedBall = false; pl.swallowTimer = 0;
+        pl.tballHolding = false; pl.tballTimer = 0;
+        pl.burrowed = false; pl.burrowTimer = 0;
       });
-      ball = {
-        x: side === 1 ? 220 : GW - 220,
-        y: 145,
-        vx: 0,
-        vy: 0,
-        r: 26,
-        angle: 0,
-        effect: null
-      };
+      ball = { x: side === 1 ? 220 : GW - 220, y: 145, vx: 0, vy: 0, r: 26, angle: 0, effect: null };
     }
 
     function startMatch() {
@@ -2455,14 +2201,10 @@
       pointPause = 30;
       paused = false;
       matchOver = false;
-      particles = [];
-      hitRings = [];
-      punchFx = [];
-      summons = [];
+      particles = []; hitRings = []; punchFx = []; summons = [];
       tearRain.active = false;
       angel.active = false;
-      winnerStudent = null;
-      loserStudent = null;
+      winnerStudent = null; loserStudent = null;
 
       if (isCoarseMobile()) touchEnabled = true;
 
@@ -2478,10 +2220,7 @@
       document.getElementById('pause-modal').classList.toggle('show', paused);
     }
 
-    function showBanner(text, dur = 80) {
-      bannerText = text;
-      bannerTimer = dur;
-    }
+    function showBanner(text, dur = 80) { bannerText = text; bannerTimer = dur; }
 
     function spawnParticles(x, y, color, count = 14) {
       for (let i = 0; i < count; i++) {
@@ -2505,10 +2244,8 @@
           skill: keyState.p1.skill || touchState.p1.skill
         };
       }
-      if (gameMode === '2P') {
-        return { ...keyState.p2 };
-      }
-      // Balanced AI for 1P mode
+      if (gameMode === '2P') return { ...keyState.p2 };
+
       const cfg = {
         easy:   { react: 0.65, err: 42, spikeChance: 0.14, skillChance: 0.015 },
         normal: { react: 0.85, err: 22, spikeChance: 0.30, skillChance: 0.03 },
@@ -2532,9 +2269,7 @@
       if (!pl.onGround && Math.hypot(ball.x - pl.x, ball.y - (pl.y - 18)) < 85 && Math.random() < cfg.spikeChance) {
         out.spike = true;
       }
-      if (pl.skillGauge >= 100 && ballOnRight && Math.random() < cfg.skillChance) {
-        out.skill = true;
-      }
+      if (pl.skillGauge >= 100 && ballOnRight && Math.random() < cfg.skillChance) out.skill = true;
       return out;
     }
 
@@ -2545,98 +2280,130 @@
       pl.skillGauge = 0;
       pl.activeSkill = skId;
       Sound.skill();
-      showBanner(`${pl.student.name} ${sk.icon} ${sk.name}!`, 85);
       spawnParticles(pl.x, pl.y - 18, sk.color, 20);
       spawnHitRing(pl.x, pl.y - 18, sk.color, 95);
 
-      if (skId === 'flash_dash') {
-        pl.skillTimer = 110;
-        pl.vx = (pl.slot === 1 ? 1 : -1) * 14;
+      if (skId === 'cheer_squad') {
+        pl.skillTimer = 180; // 3s
+        showBanner('📣 강찬우! 강찬우! 응원단 출동!', 95);
+        summons.push({ type: 'cheer', side: pl.slot, timer: 180 });
+      } else if (skId === 'tball_hyunwoo') {
+        pl.skillTimer = 120; // 2s window to catch ball
+        pl.nextHitBuff = 'tball';
+        showBanner('⚾ 권현우 티볼부 준비 완료!', 85);
+      } else if (skId === 'jeonbuk_seung') {
+        pl.skillTimer = 120; // 2s
+        showBanner('⚽ 전북현대 이승우 선수 출전!', 90);
+        summons.push({
+          type: 'leeseungwoo',
+          side: pl.slot,
+          x: pl.x + (pl.slot === 1 ? 60 : -60),
+          y: GROUND_Y - 22,
+          vy: 0,
+          timer: 120,
+          hitCD: 0
+        });
+      } else if (skId === 'three_kingdoms') {
+        pl.skillTimer = 120; // 2s
+        const heroes = ['guanyu', 'zhangfei', 'liubei'];
+        const picked = heroes[Math.floor(Math.random() * heroes.length)];
+        pl.heroForm = picked;
+        const heroBanner = {
+          guanyu:   '⚔️ 나세환 → 관우 변신! (청룡언월도 초강타!)',
+          zhangfei: '⚔️ 나세환 → 장비 변신! (장팔사모 초고속 점프!)',
+          liubei:   '⚔️ 나세환 → 유비 변신! (쌍고검 쾌속 이동!)'
+        }[picked];
+        showBanner(heroBanner, 95);
+      } else if (skId === 'alien_summon') {
+        pl.skillTimer = 90;
+        Sound.ufo();
+        showBanner('👽 UFO 출현! 귀여운 외계인 강림!', 95);
+        const dropX = pl.slot === 1 ? 230 : GW - 230;
+        summons.push({
+          type: 'alien_ufo',
+          side: pl.slot,
+          phase: 'arrive', // arrive -> help -> depart
+          ufoX: pl.slot === 1 ? -70 : GW + 70,
+          ufoY: 72,
+          targetX: dropX,
+          alienX: dropX,
+          alienY: 90,
+          phaseTimer: 40
+        });
       } else if (skId === 'mole_jump') {
         pl.skillTimer = 90;
         pl.burrowed = true;
-        pl.burrowTimer = 30; // 0.5s
-        pl.y = GROUND_Y - 22;
-        pl.vy = 0;
-        pl.onGround = true;
+        pl.burrowTimer = 30;
+        pl.y = GROUND_Y - 22; pl.vy = 0; pl.onGround = true;
+        showBanner(`${pl.student.name} 🐹 두더지!`, 80);
         spawnParticles(pl.x, GROUND_Y, '#92400e', 20);
       } else if (skId === 'power_spike') {
-        pl.skillTimer = 150;
-        pl.nextHitBuff = 'fire';
-      } else if (skId === 'curve_shot') {
-        pl.skillTimer = 150;
-        pl.nextHitBuff = 'curve';
-      } else if (skId === 'giant_guard') {
-        pl.skillTimer = 180;
-        pl.radius = pl.baseRadius * 1.48;
+        pl.skillTimer = 150; pl.nextHitBuff = 'fire';
+        showBanner(`${pl.student.name} 🔥 불꽃 스파이크!`, 80);
       } else if (skId === 'tear_rain') {
         pl.skillTimer = 150;
-        tearRain.active = true;
-        tearRain.side = pl.slot;
-        tearRain.timer = 150; // 2.5s
-        tearRain.hitCD = 0;
+        tearRain.active = true; tearRain.side = pl.slot; tearRain.timer = 150; tearRain.hitCD = 0;
+        showBanner(`${pl.student.name} 🌧️ 눈물비!`, 80);
       } else if (skId === 'pig_eat') {
-        pl.skillTimer = 180;
-        pl.nextHitBuff = 'pig_eat';
+        pl.skillTimer = 150; pl.nextHitBuff = 'pig_eat';
+        showBanner(`${pl.student.name} 🐷 꿀꿀돼지!`, 80);
       } else if (skId === 'sister_noise') {
-        pl.skillTimer = 120; // 2s
-        summons.push({ type: 'sister', side: pl.slot, x: pl.x + (pl.slot === 1 ? -46 : 46), y: GROUND_Y - 22, timer: 120, hitCD: 0 });
-      } else if (skId === 'slow_mo') {
-        pl.skillTimer = 150; // 2.5s
+        pl.skillTimer = 120;
+        showBanner(`${pl.student.name} 📢 자매소음공해!`, 80);
+        summons.push({ type: 'sister', side: pl.slot, x: pl.x + (pl.slot === 1 ? -46 : 46), y: GROUND_Y - 22, timer: 120 });
       } else if (skId === 'baduk_king') {
-        pl.skillTimer = 120;
-        pl.nextHitBuff = 'baduk';
+        pl.skillTimer = 120; pl.nextHitBuff = 'baduk';
+        showBanner(`${pl.student.name} ⚫ 바둑의제왕!`, 80);
       } else if (skId === 'home_run') {
-        pl.skillTimer = 120;
-        pl.nextHitBuff = 'homerun';
+        pl.skillTimer = 120; pl.nextHitBuff = 'homerun';
+        showBanner(`${pl.student.name} ⚾ 득점왕!`, 80);
       } else if (skId === 'hulk_yeseo') {
-        pl.skillTimer = 180; // 3s
-        pl.radius = pl.baseRadius * 1.42;
-        shakeTimer = 14;
-        Sound.punch();
-        spawnParticles(pl.x, pl.y, '#ffffff', 16);
-        spawnParticles(pl.x, pl.y - 16, '#22c55e', 22);
+        pl.skillTimer = 180; pl.radius = pl.baseRadius * 1.42; shakeTimer = 14; Sound.punch();
+        showBanner('💚 다리 회복한 예서! 헐크 변신!', 90);
+        spawnParticles(pl.x, pl.y, '#ffffff', 16); spawnParticles(pl.x, pl.y - 16, '#22c55e', 22);
       } else if (skId === 'carrot_hit') {
-        pl.skillTimer = 120; // 2s
-        pl.nextHitBuff = 'carrot';
+        pl.skillTimer = 120; pl.nextHitBuff = 'carrot';
+        showBanner(`${pl.student.name} 🥕 당근치기!`, 80);
       } else if (skId === 'hot_mandu') {
-        pl.skillTimer = 120; // 2s
-        pl.nextHitBuff = 'hot_mandu';
+        pl.skillTimer = 120; pl.nextHitBuff = 'hot_mandu';
+        showBanner(`${pl.student.name} 🥟 뜨거운 만두!`, 80);
       } else if (skId === 'summon_bro') {
-        pl.skillTimer = 180; // 3s
+        pl.skillTimer = 180;
+        showBanner(`${pl.student.name} 👦 남동생 소환!`, 80);
         summons.push({ type: 'bro', side: pl.slot, x: pl.x + (pl.slot === 1 ? 52 : -52), y: GROUND_Y - 22, timer: 180, hitCD: 0 });
       } else if (skId === 'dance_time') {
-        pl.skillTimer = 120; // 2s
+        pl.skillTimer = 120;
+        showBanner(`${pl.student.name} 💃 춤추기!`, 80);
       } else if (skId === 'cherry_tomato') {
-        pl.skillTimer = 180; // 3s
-        pl.nextHitBuff = 'tomato';
-      } else if (skId === 'bro_bat') {
-        pl.skillTimer = 120; // 2s
-        pl.nextHitBuff = 'bro_bat';
+        pl.skillTimer = 180; pl.nextHitBuff = 'tomato';
+        showBanner(`${pl.student.name} 🍅 방울토마토!`, 80);
       } else if (skId === 'ssireum_king') {
-        pl.skillTimer = 60;
-        opp.stunTimer = 60; // 1s stun
-        shakeTimer = 12;
-        Sound.punch();
+        pl.skillTimer = 60; opp.stunTimer = 60; shakeTimer = 12; Sound.punch();
+        showBanner(`${pl.student.name} 🤼 씨름왕!`, 80);
         spawnParticles(opp.x, opp.y - 12, '#f59e0b', 20);
       } else if (skId === 'dog_walk') {
-        pl.skillTimer = 120; // 2s
+        pl.skillTimer = 120;
+        showBanner(`${pl.student.name} 🐶 강아지산책!`, 80);
         summons.push({ type: 'dog', side: pl.slot, x: pl.x - 36, y: GROUND_Y - 8, dir: 1, timer: 120, hitCD: 0 });
         summons.push({ type: 'dog', side: pl.slot, x: pl.x + 36, y: GROUND_Y - 8, dir: -1, timer: 120, hitCD: 0 });
       } else if (skId === 'summon_sangwon') {
-        pl.skillTimer = 120; // 2s
-        summons.push({ type: 'sangwon', side: pl.slot, x: pl.x + (pl.slot === 1 ? 56 : -56), y: GROUND_Y - 22, timer: 120, hitCD: 0 });
-      } else if (skId === 'cat_punch') {
         pl.skillTimer = 120;
-        pl.nextHitBuff = 'punch';
+        showBanner(`${pl.student.name} 🤝 박상원 소환!`, 80);
+        summons.push({ type: 'sangwon', side: pl.slot, x: pl.x + (pl.slot === 1 ? 56 : -56), y: GROUND_Y - 22, timer: 120, hitCD: 0 });
+      } else if (skId === 'lightning_spike') {
+        pl.skillTimer = 150; pl.nextHitBuff = 'lightning';
+        showBanner(`${pl.student.name} ⚡ 번개 스파이크!`, 85);
+      } else if (skId === 'starlight_spike') {
+        pl.skillTimer = 150; pl.nextHitBuff = 'starlight';
+        showBanner(`${pl.student.name} 🌟 별빛 스파이크!`, 85);
+      } else if (skId === 'cat_punch') {
+        pl.skillTimer = 120; pl.nextHitBuff = 'punch';
+        showBanner(`${pl.student.name} 👊 필살 주먹!`, 80);
       }
     }
 
     function updatePlayer(pl, dt) {
-      if (pl.stunTimer > 0) {
-        pl.stunTimer -= dt;
-        return;
-      }
+      if (pl.stunTimer > 0) { pl.stunTimer -= dt; return; }
 
       const inp = getInputFor(pl);
       if (pl.skillTimer > 0) {
@@ -2644,6 +2411,7 @@
         if (pl.skillTimer <= 0) {
           pl.activeSkill = null;
           pl.nextHitBuff = null;
+          pl.heroForm = null;
           pl.radius = pl.baseRadius;
         }
       } else {
@@ -2664,25 +2432,43 @@
         if (inp.right) pl.x += 4.4 * dt;
         pl.x = Math.max(minX, Math.min(maxX, pl.x));
         if (pl.burrowTimer <= 0) {
-          pl.burrowed = false;
-          pl.vy = -17.0;
-          pl.onGround = false;
-          pl.spikeAnim = 24;
-          Sound.jump();
-          Sound.punch();
+          pl.burrowed = false; pl.vy = -17.0; pl.onGround = false; pl.spikeAnim = 24;
+          Sound.jump(); Sound.punch();
           spawnParticles(pl.x, GROUND_Y, '#92400e', 24);
           spawnHitRing(pl.x, GROUND_Y - 10, '#a16207', 96);
         }
         return;
       }
 
-      // 박상원 꿀꿀돼지 (공 먹고 1초 뒤 초강력 뱉기)
+      // 권현우 티볼부현우 (공 붙잡고 1초 뒤 배트 스윙!)
+      if (pl.tballHolding) {
+        pl.tballTimer -= dt;
+        const dir = pl.slot === 1 ? 1 : -1;
+        ball.x = pl.x + dir * 34;
+        ball.y = pl.y - 22;
+        ball.vx = 0; ball.vy = 0;
+        if (pl.tballTimer <= 0) {
+          pl.tballHolding = false;
+          pl.spikeAnim = 22;
+          ball.x = pl.x + dir * 48;
+          ball.y = pl.y - 24;
+          ball.vx = dir * 15.6;
+          ball.vy = -3.0;
+          ball.effect = 'green';
+          shakeTimer = 15;
+          Sound.punch();
+          spawnParticles(ball.x, ball.y, '#10b981', 28);
+          spawnHitRing(ball.x, ball.y, '#10b981', 110);
+          pl.activeSkill = null; pl.skillTimer = 0;
+        }
+      }
+
+      // 박상원 꿀꿀돼지 (공 먹고 1초 뒤 뱉기)
       if (pl.swallowedBall) {
         pl.swallowTimer -= dt;
         ball.x = pl.x + pl.facing * 12;
         ball.y = pl.y - 18;
-        ball.vx = 0;
-        ball.vy = 0;
+        ball.vx = 0; ball.vy = 0;
         if (pl.swallowTimer <= 0) {
           pl.swallowedBall = false;
           const dir = pl.slot === 1 ? 1 : -1;
@@ -2695,41 +2481,39 @@
           Sound.punch();
           spawnParticles(ball.x, ball.y, '#f472b6', 24);
           spawnHitRing(ball.x, ball.y, '#f472b6', 104);
-          pl.activeSkill = null;
-          pl.skillTimer = 0;
+          pl.activeSkill = null; pl.skillTimer = 0;
         }
       }
 
-      // 박하린 자매소음공해 음파
+      // 박하린 자매소음공해
       if (pl.activeSkill === 'sister_noise') {
         if (Math.random() < 0.22) spawnHitRing(pl.x, pl.y - 20, '#ec4899', 115);
         const dir = pl.slot === 1 ? 1 : -1;
         if (Math.hypot(ball.x - pl.x, ball.y - (pl.y - 20)) < 175 && pointPause <= 0) {
-          ball.vx += dir * 1.15 * dt;
-          ball.vy -= 0.42 * dt;
-          ball.effect = 'curve';
+          ball.vx += dir * 1.15 * dt; ball.vy -= 0.42 * dt; ball.effect = 'curve';
         }
       }
 
-      // 이윤서 춤추기 (2초간 제자리 댄스 + 리듬 반사)
+      // 이윤서 춤추기
       if (pl.activeSkill === 'dance_time') {
         if (Math.random() < 0.16) spawnParticles(pl.x, pl.y - 36, '#ec4899', 2);
         if (Math.hypot(ball.x - pl.x, ball.y - (pl.y - 18)) < 110 && pointPause <= 0) {
-          ball.vx = (pl.slot === 1 ? 1 : -1) * 7.6;
-          ball.vy = -9.6;
-          Sound.bounce();
+          ball.vx = (pl.slot === 1 ? 1 : -1) * 7.6; ball.vy = -9.6; Sound.bounce();
         }
         return;
       }
 
-      // Movement
-      const spdMult = pl.activeSkill === 'flash_dash' ? 1.55 : (pl.activeSkill === 'hulk_yeseo' ? 1.42 : 1);
+      // Movement speeds (including Cheer boost, Hulk, Liu Bei, Flash Dash)
+      let spdMult = 1;
+      if (pl.activeSkill === 'flash_dash') spdMult = 1.55;
+      else if (pl.activeSkill === 'hulk_yeseo') spdMult = 1.42;
+      else if (pl.activeSkill === 'cheer_squad') spdMult = 1.32;
+      else if (pl.activeSkill === 'three_kingdoms' && pl.heroForm === 'liubei') spdMult = 1.72;
+
       const moveSpd = (4.6 + pl.student.spd * 0.42) * spdMult;
 
       if (pl.diving) {
-        pl.diveTimer -= dt;
-        pl.x += pl.vx * dt;
-        pl.vx *= 0.92;
+        pl.diveTimer -= dt; pl.x += pl.vx * dt; pl.vx *= 0.92;
         if (pl.diveTimer <= 0) pl.diving = false;
       } else {
         let dirX = 0;
@@ -2740,7 +2524,10 @@
         if (dirX !== 0) pl.facing = dirX;
 
         if (inp.jump && pl.onGround) {
-          const jmpBoost = pl.activeSkill === 'hulk_yeseo' ? 1.28 : 1;
+          let jmpBoost = 1;
+          if (pl.activeSkill === 'hulk_yeseo') jmpBoost = 1.28;
+          else if (pl.activeSkill === 'cheer_squad') jmpBoost = 1.16;
+          else if (pl.activeSkill === 'three_kingdoms' && pl.heroForm === 'zhangfei') jmpBoost = 1.38;
           pl.vy = -(11.4 + pl.student.jmp * 0.56) * jmpBoost;
           pl.onGround = false;
           Sound.jump();
@@ -2748,157 +2535,183 @@
 
         if (inp.spike && pl.spikeCD <= 0) {
           if (pl.onGround && dirX !== 0) {
-            // Diving slide
-            pl.diving = true;
-            pl.diveTimer = 18;
-            pl.vx = dirX * (moveSpd * 1.9);
-            pl.spikeCD = 28;
-            Sound.dive();
-            spawnParticles(pl.x, GROUND_Y, '#fde68a', 8);
+            pl.diving = true; pl.diveTimer = 18; pl.vx = dirX * (moveSpd * 1.9); pl.spikeCD = 28;
+            Sound.dive(); spawnParticles(pl.x, GROUND_Y, '#fde68a', 8);
           } else {
-            // Spike swing
-            pl.spikeAnim = 18;
-            pl.spikeCD = 22;
-            Sound.spike();
-            spawnHitRing(pl.x + pl.facing * 12, pl.y - 20, '#fef08a', 68);
+            pl.spikeAnim = 18; pl.spikeCD = 22;
+            Sound.spike(); spawnHitRing(pl.x + pl.facing * 12, pl.y - 20, '#fef08a', 68);
           }
         }
       }
 
-      // Gravity
-      pl.vy += 0.56 * dt;
+      // Gravity (Zhang Fei falls super fast for snappy aerial control!)
+      const grav = (pl.activeSkill === 'three_kingdoms' && pl.heroForm === 'zhangfei') ? 0.96 : 0.56;
+      pl.vy += grav * dt;
       pl.y += pl.vy * dt;
-      if (pl.y >= GROUND_Y - 22) {
-        pl.y = GROUND_Y - 22;
-        pl.vy = 0;
-        pl.onGround = true;
-      }
+      if (pl.y >= GROUND_Y - 22) { pl.y = GROUND_Y - 22; pl.vy = 0; pl.onGround = true; }
       pl.x = Math.max(minX, Math.min(maxX, pl.x));
 
-      // Generous Ball Collision
-      if (pl.swallowedBall || pointPause > 0) return;
+      // Ball Collision
+      if (pl.swallowedBall || pl.tballHolding || pointPause > 0) return;
       const hitY = pl.y - 18;
       const extraReach = pl.spikeAnim > 0 ? 22 : (pl.diving ? 16 : 7);
       const dist = Math.hypot(ball.x - pl.x, ball.y - hitY);
       if (dist < pl.radius + ball.r + extraReach) {
         const dir = pl.slot === 1 ? 1 : -1;
-        const pf = 0.92 + pl.student.pwr * 0.06;
+        const pf = (0.92 + pl.student.pwr * 0.06) * (pl.activeSkill === 'cheer_squad' ? 1.22 : 1);
         pl.skillGauge = Math.min(100, pl.skillGauge + 9);
 
-        if (pl.nextHitBuff === 'pig_eat') {
-          pl.swallowedBall = true;
-          pl.swallowTimer = 60; // 1.0s
+        if (pl.nextHitBuff === 'tball') {
+          pl.tballHolding = true;
+          pl.tballTimer = 60; // 1.0s stick & windup
           pl.nextHitBuff = null;
           Sound.skill();
-          spawnParticles(pl.x, hitY, '#f472b6', 18);
-          spawnHitRing(pl.x, hitY, '#f472b6', 84);
+          spawnParticles(pl.x + dir * 28, hitY, '#10b981', 18);
           return;
+        } else if (pl.nextHitBuff === 'pig_eat') {
+          pl.swallowedBall = true; pl.swallowTimer = 60; pl.nextHitBuff = null;
+          Sound.skill(); spawnParticles(pl.x, hitY, '#f472b6', 18);
+          return;
+        } else if (pl.activeSkill === 'three_kingdoms' && pl.heroForm === 'guanyu') {
+          ball.vx = dir * 15.2 * pf; ball.vy = -2.2; ball.effect = 'green';
+          shakeTimer = 14; Sound.punch();
+          spawnParticles(ball.x, ball.y, '#16a34a', 24);
+          spawnHitRing(ball.x, ball.y, '#16a34a', 105);
         } else if (pl.activeSkill === 'hulk_yeseo') {
-          ball.vx = dir * 14.5 * pf;
-          ball.vy = -2.2;
-          ball.effect = 'fire';
-          shakeTimer = 14;
-          Sound.punch();
+          ball.vx = dir * 14.5 * pf; ball.vy = -2.2; ball.effect = 'fire';
+          shakeTimer = 14; Sound.punch();
           spawnParticles(ball.x, ball.y, '#22c55e', 24);
-          spawnHitRing(ball.x, ball.y, '#22c55e', 105);
         } else if (pl.nextHitBuff === 'punch') {
-          ball.vx = dir * 15.2 * pf;
-          ball.vy = -2.4;
-          ball.effect = 'fire';
-          pl.nextHitBuff = null;
-          shakeTimer = 16;
-          Sound.punch();
+          ball.vx = dir * 15.2 * pf; ball.vy = -2.4; ball.effect = 'fire'; pl.nextHitBuff = null;
+          shakeTimer = 16; Sound.punch();
           punchFx.push({ x: ball.x, y: ball.y, dir, life: 22 });
           spawnParticles(ball.x, ball.y, '#f43f5e', 26);
-        } else if (pl.nextHitBuff === 'fire' || pl.nextHitBuff === 'homerun' || pl.nextHitBuff === 'hot_mandu' || pl.nextHitBuff === 'baduk' || pl.nextHitBuff === 'carrot' || pl.nextHitBuff === 'tomato' || pl.nextHitBuff === 'bro_bat') {
-          ball.vx = dir * 13.8 * pf;
-          ball.vy = -2.6;
-          ball.effect = 'fire';
-          if (pl.nextHitBuff === 'fire' || pl.nextHitBuff === 'homerun' || pl.nextHitBuff === 'baduk') pl.nextHitBuff = null;
-          shakeTimer = 11;
-          Sound.spike();
+        } else if (pl.nextHitBuff === 'lightning') {
+          ball.vx = dir * 15.0 * pf; ball.vy = -2.0; ball.effect = 'fire'; pl.nextHitBuff = null;
+          shakeTimer = 13; Sound.spike();
+          spawnParticles(ball.x, ball.y, '#eab308', 24);
+          spawnHitRing(ball.x, ball.y, '#facc15', 100);
+        } else if (pl.nextHitBuff === 'starlight') {
+          ball.vx = dir * 13.8 * pf; ball.vy = -3.4; ball.effect = 'curve'; pl.nextHitBuff = null;
+          shakeTimer = 11; Sound.skill();
+          spawnParticles(ball.x, ball.y, '#f472b6', 22);
+          spawnHitRing(ball.x, ball.y, '#facc15', 96);
+        } else if (['fire', 'homerun', 'hot_mandu', 'baduk', 'carrot', 'tomato'].includes(pl.nextHitBuff)) {
+          ball.vx = dir * 13.8 * pf; ball.vy = -2.6; ball.effect = 'fire';
+          if (['fire', 'homerun', 'baduk'].includes(pl.nextHitBuff)) pl.nextHitBuff = null;
+          shakeTimer = 11; Sound.spike();
           spawnParticles(ball.x, ball.y, SKILLS[pl.student.skill].color, 20);
-        } else if (pl.nextHitBuff === 'curve') {
-          ball.vx = dir * 10.5;
-          ball.vy = -7.5;
-          ball.effect = 'curve';
-          pl.nextHitBuff = null;
-          Sound.spike();
         } else if (pl.spikeAnim > 0) {
-          ball.vx = dir * (10.6 * pf);
-          ball.vy = pl.onGround ? -8.6 : 1.4;
-          ball.effect = null;
-          Sound.spike();
-          spawnParticles(ball.x, ball.y, '#fef08a', 12);
+          ball.vx = dir * (10.6 * pf); ball.vy = pl.onGround ? -8.6 : 1.4; ball.effect = null;
+          Sound.spike(); spawnParticles(ball.x, ball.y, '#fef08a', 12);
         } else {
-          // Comfortable floaty Pikachu-Volleyball bounce
           const relX = (ball.x - pl.x) / (pl.radius + ball.r);
-          ball.vx = relX * 7.8 + pl.vx * 0.25;
-          ball.vy = -10.2;
-          ball.effect = null;
+          ball.vx = relX * 7.8 + pl.vx * 0.25; ball.vy = -10.2; ball.effect = null;
           Sound.bounce();
         }
-        // Push ball slightly out to prevent double hits
         ball.y = Math.min(ball.y, hitY - 12);
       }
     }
 
     function updateSummonsAndEffects(dt) {
-      // Tear rain auto-defense
       if (tearRain.active) {
         tearRain.timer -= dt;
         if (tearRain.hitCD > 0) tearRain.hitCD -= dt;
         const onSide = tearRain.side === 1 ? ball.x < NET_X : ball.x > NET_X;
         if (onSide && ball.y > 260 && tearRain.hitCD <= 0 && pointPause <= 0) {
-          ball.vx = (tearRain.side === 1 ? 1 : -1) * 6.8;
-          ball.vy = -10.2;
-          tearRain.hitCD = 32;
-          Sound.bounce();
-          spawnParticles(ball.x, ball.y, '#38bdf8', 14);
+          ball.vx = (tearRain.side === 1 ? 1 : -1) * 6.8; ball.vy = -10.2; tearRain.hitCD = 32;
+          Sound.bounce(); spawnParticles(ball.x, ball.y, '#38bdf8', 14);
         }
         if (tearRain.timer <= 0) tearRain.active = false;
       }
 
-      // Summoned helpers
       for (let i = summons.length - 1; i >= 0; i--) {
         const sm = summons[i];
-        sm.timer -= dt;
-        if (sm.hitCD > 0) sm.hitCD -= dt;
         const minX = sm.side === 1 ? 44 : NET_X + 44;
         const maxX = sm.side === 1 ? NET_X - 44 : GW - 44;
         const onSide = sm.side === 1 ? ball.x < NET_X : ball.x > NET_X;
+        const dir = sm.side === 1 ? 1 : -1;
 
-        if (sm.type === 'dog') {
-          if (onSide) {
-            sm.x += Math.sign(ball.x - sm.x) * 4.5 * dt;
-            sm.dir = ball.x >= sm.x ? 1 : -1;
-          } else {
-            sm.x += sm.dir * 3.0 * dt;
-            if (sm.x < minX) sm.dir = 1;
-            if (sm.x > maxX) sm.dir = -1;
+        // 1) Alien + UFO Summon (flies until it hits the ball ONCE, then beamed up!)
+        if (sm.type === 'alien_ufo') {
+          if (sm.phase === 'arrive') {
+            sm.ufoX += (sm.targetX - sm.ufoX) * 0.14 * dt;
+            sm.alienX = sm.ufoX;
+            sm.alienY += (230 - sm.alienY) * 0.1 * dt;
+            sm.phaseTimer -= dt;
+            if (sm.phaseTimer <= 0) sm.phase = 'help';
+          } else if (sm.phase === 'help') {
+            // UFO hovers waiting near top; Alien flies around chasing ball on its side
+            sm.ufoX += (sm.alienX - sm.ufoX) * 0.08 * dt;
+            const tx = onSide ? Math.max(minX, Math.min(maxX, ball.x)) : (minX + maxX) / 2;
+            const ty = onSide ? Math.max(120, Math.min(GROUND_Y - 50, ball.y)) : 220;
+            sm.alienX += (tx - sm.alienX) * 0.12 * dt;
+            sm.alienY += (ty - sm.alienY) * 0.12 * dt;
+
+            if (onSide && pointPause <= 0 && Math.hypot(ball.x - sm.alienX, ball.y - sm.alienY) < 64) {
+              ball.vx = dir * 12.6;
+              ball.vy = -6.8;
+              ball.effect = 'green';
+              Sound.spike(); Sound.ufo();
+              spawnParticles(ball.x, ball.y, '#4ade80', 22);
+              spawnHitRing(ball.x, ball.y, '#4ade80', 95);
+              sm.phase = 'depart';
+              sm.phaseTimer = 42;
+            }
+          } else if (sm.phase === 'depart') {
+            sm.alienX += (sm.ufoX - sm.alienX) * 0.2 * dt;
+            sm.alienY += (sm.ufoY - sm.alienY) * 0.16 * dt;
+            sm.phaseTimer -= dt;
+            if (sm.phaseTimer < 22) sm.ufoY -= 8.5 * dt;
+            if (sm.ufoY < -80) summons.splice(i, 1);
           }
+          continue;
+        }
+
+        sm.timer -= dt;
+        if (sm.hitCD > 0) sm.hitCD -= dt;
+
+        if (sm.type === 'cheer') {
+          if (Math.random() < 0.25) {
+            const cx = (sm.side === 1 ? 105 : GW - 105) + (Math.random() - 0.5) * 140;
+            spawnParticles(cx, GROUND_Y - 60, ['#ef4444', '#facc15', '#3b82f6'][Math.floor(Math.random() * 3)], 1);
+          }
+        } else if (sm.type === 'leeseungwoo') {
+          if (onSide) {
+            sm.x += Math.sign(ball.x - sm.x) * 6.2 * dt;
+            if (ball.y < GROUND_Y - 90 && Math.abs(ball.x - sm.x) < 65 && sm.y >= GROUND_Y - 22) sm.vy = -12.5;
+          }
+          sm.vy += 0.56 * dt; sm.y += sm.vy * dt;
+          if (sm.y >= GROUND_Y - 22) { sm.y = GROUND_Y - 22; sm.vy = 0; }
+          sm.x = Math.max(minX, Math.min(maxX, sm.x));
+          if (sm.hitCD <= 0 && pointPause <= 0 && Math.hypot(ball.x - sm.x, ball.y - (sm.y - 18)) < 68) {
+            ball.vx = dir * 12.2; ball.vy = -7.6; ball.effect = 'green';
+            sm.hitCD = 26; Sound.spike();
+            spawnParticles(ball.x, ball.y, '#16a34a', 18);
+          }
+        } else if (sm.type === 'shield') {
+          if (onSide && ball.y > GROUND_Y - 125 && sm.hitCD <= 0 && pointPause <= 0) {
+            ball.vx = dir * 7.8; ball.vy = -10.4; sm.hitCD = 28;
+            Sound.bounce(); spawnHitRing(ball.x, ball.y, '#0ea5e9', 80);
+          }
+        } else if (sm.type === 'dog') {
+          if (onSide) { sm.x += Math.sign(ball.x - sm.x) * 4.5 * dt; sm.dir = ball.x >= sm.x ? 1 : -1; }
+          else { sm.x += sm.dir * 3.0 * dt; if (sm.x < minX) sm.dir = 1; if (sm.x > maxX) sm.dir = -1; }
           sm.x = Math.max(minX, Math.min(maxX, sm.x));
           if (sm.hitCD <= 0 && Math.hypot(ball.x - sm.x, ball.y - (sm.y - 10)) < 58 && pointPause <= 0) {
-            ball.vx = (sm.side === 1 ? 1 : -1) * 5.2;
-            ball.vy = -10.4;
-            sm.hitCD = 26;
-            Sound.bounce();
-            spawnParticles(ball.x, ball.y, '#f59e0b', 10);
+            ball.vx = dir * 5.2; ball.vy = -10.4; sm.hitCD = 26;
+            Sound.bounce(); spawnParticles(ball.x, ball.y, '#f59e0b', 10);
           }
         } else if (sm.type === 'sister') {
           const owner = sm.side === 1 ? p1 : p2;
           sm.x = Math.max(minX, Math.min(maxX, owner.x + (sm.side === 1 ? -46 : 46)));
           if (Math.random() < 0.2) spawnHitRing(sm.x, sm.y - 20, '#f472b6', 110);
-        } else {
-          // Brother or 박상원 helper
-          if (onSide) sm.x += Math.sign(ball.x - sm.x) * 4.6 * dt;
+        } else if (sm.type === 'bro' || sm.type === 'sangwon') {
+          if (onSide) sm.x += Math.sign(ball.x - sm.x) * 4.8 * dt;
           sm.x = Math.max(minX, Math.min(maxX, sm.x));
           if (sm.hitCD <= 0 && Math.hypot(ball.x - sm.x, ball.y - (sm.y - 18)) < 64 && pointPause <= 0) {
-            ball.vx = (sm.side === 1 ? 1 : -1) * 7.8;
-            ball.vy = -10.0;
-            sm.hitCD = 28;
-            Sound.bounce();
-            spawnParticles(ball.x, ball.y, '#60a5fa', 12);
+            ball.vx = dir * 7.8; ball.vy = -10.0; sm.hitCD = 28;
+            Sound.bounce(); spawnParticles(ball.x, ball.y, '#60a5fa', 12);
           }
         }
 
@@ -2910,14 +2723,10 @@
       const diff = Math.abs(scores[0] - scores[1]);
       const losingSide = scores[0] < scores[1] ? 1 : 2;
       if (!angel.active && diff >= 5) {
-        angel.active = true;
-        angel.side = losingSide;
-        angel.x = losingSide === 1 ? 220 : GW - 220;
-        angel.y = -40;
-        angel.hitCooldown = 0;
-        angel.beamTimer = 70;
-        Sound.angel();
-        showBanner('✨ 천사 계영일 선생님 강림! ✨', 110);
+        angel.active = true; angel.side = losingSide;
+        angel.x = losingSide === 1 ? 220 : GW - 220; angel.y = -40;
+        angel.hitCooldown = 0; angel.beamTimer = 70;
+        Sound.angel(); showBanner('✨ 천사 계영일 선생님 강림! ✨', 110);
       } else if (angel.active && diff <= 3) {
         angel.active = false;
         spawnParticles(angel.x, angel.y, '#fde047', 26);
@@ -2940,19 +2749,16 @@
         tx = Math.max(minX, Math.min(maxX, ball.x + ball.vx * 6));
         ty = Math.max(105, Math.min(GROUND_Y - 56, ball.y + ball.vy * 4 + 12));
       }
-      const dx = tx - angel.x;
-      const dy = ty - angel.y;
+      const dx = tx - angel.x, dy = ty - angel.y;
       const d = Math.hypot(dx, dy) || 1;
-      const maxSpd = 7.8;
-      angel.x += (dx / d) * Math.min(d * 0.24, maxSpd) * dt;
-      angel.y += (dy / d) * Math.min(d * 0.24, maxSpd) * dt;
+      angel.x += (dx / d) * Math.min(d * 0.24, 7.8) * dt;
+      angel.y += (dy / d) * Math.min(d * 0.24, 7.8) * dt;
 
       if (angel.hitCooldown <= 0 && onSide && pointPause <= 0 && Math.hypot(ball.x - angel.x, ball.y - (angel.y - 10)) < 76) {
-        const dir = angel.side === 1 ? 1 : -1;
-        ball.vx = dir * 7.0;
+        ball.vx = (angel.side === 1 ? 1 : -1) * 7.0;
         ball.vy = -10.5;
         ball.effect = null;
-        angel.hitCooldown = 60; // ~1.0s cooldown
+        angel.hitCooldown = 60;
         Sound.bounce();
         spawnParticles(ball.x, ball.y, '#fde047', 16);
         spawnHitRing(ball.x, ball.y, '#fde047', 78);
@@ -2960,50 +2766,29 @@
     }
 
     function updateBall(dt) {
-      if (p1.swallowedBall || p2.swallowedBall) return;
-      const slow = (p1.activeSkill === 'slow_mo' && ball.x < NET_X) || (p2.activeSkill === 'slow_mo' && ball.x > NET_X);
-      const step = slow ? dt * 0.52 : dt;
+      if (p1.swallowedBall || p2.swallowedBall || p1.tballHolding || p2.tballHolding) return;
+      ball.vy += 0.29 * dt;
+      if (ball.effect === 'curve') ball.vy += Math.sin(Date.now() * 0.015) * 0.35 * dt;
 
-      // Floaty Pikachu-Volleyball gravity
-      ball.vy += 0.29 * step;
-      if (ball.effect === 'curve') {
-        ball.vy += Math.sin(Date.now() * 0.015) * 0.35 * step;
-      }
-
-      // Clamp max speed for comfortable play
       const spd = Math.hypot(ball.vx, ball.vy);
-      if (spd > 15.8) {
-        ball.vx = (ball.vx / spd) * 15.8;
-        ball.vy = (ball.vy / spd) * 15.8;
-      }
+      if (spd > 15.8) { ball.vx = (ball.vx / spd) * 15.8; ball.vy = (ball.vy / spd) * 15.8; }
 
-      ball.x += ball.vx * step;
-      ball.y += ball.vy * step;
-      ball.angle += ball.vx * 0.03 * step;
+      ball.x += ball.vx * dt;
+      ball.y += ball.vy * dt;
+      ball.angle += ball.vx * 0.03 * dt;
 
-      // Walls & ceiling
       if (ball.x - ball.r < 0) { ball.x = ball.r; ball.vx = Math.abs(ball.vx) * 0.9; Sound.bounce(); }
       if (ball.x + ball.r > GW) { ball.x = GW - ball.r; ball.vx = -Math.abs(ball.vx) * 0.9; Sound.bounce(); }
       if (ball.y - ball.r < 0) { ball.y = ball.r; ball.vy = Math.abs(ball.vy) * 0.85; }
 
-      // Net collision
-      const netLeft = NET_X - 7;
-      const netRight = NET_X + 7;
+      const netLeft = NET_X - 7, netRight = NET_X + 7;
       if (ball.x + ball.r > netLeft && ball.x - ball.r < netRight && ball.y + ball.r > NET_TOP) {
-        if (ball.y < NET_TOP + 14 && ball.vy > 0) {
-          ball.y = NET_TOP - ball.r;
-          ball.vy = -Math.abs(ball.vy) * 0.78;
-        } else if (ball.x < NET_X) {
-          ball.x = netLeft - ball.r;
-          ball.vx = -Math.abs(ball.vx) * 0.82;
-        } else {
-          ball.x = netRight + ball.r;
-          ball.vx = Math.abs(ball.vx) * 0.82;
-        }
+        if (ball.y < NET_TOP + 14 && ball.vy > 0) { ball.y = NET_TOP - ball.r; ball.vy = -Math.abs(ball.vy) * 0.78; }
+        else if (ball.x < NET_X) { ball.x = netLeft - ball.r; ball.vx = -Math.abs(ball.vx) * 0.82; }
+        else { ball.x = netRight + ball.r; ball.vx = Math.abs(ball.vx) * 0.82; }
         Sound.bounce();
       }
 
-      // Ground scoring
       if (ball.y + ball.r >= GROUND_Y && pointPause <= 0) {
         ball.y = GROUND_Y - ball.r;
         const winner = ball.x < NET_X ? 2 : 1;
@@ -3038,22 +2823,17 @@
       document.getElementById('hud-name-1').textContent = p1.student.name;
       document.getElementById('hud-name-2').textContent = p2.student.name;
 
-      const sk1 = SKILLS[p1.student.skill];
-      const sk2 = SKILLS[p2.student.skill];
-      const g1 = Math.floor(p1.skillGauge);
-      const g2 = Math.floor(p2.skillGauge);
+      const sk1 = SKILLS[p1.student.skill], sk2 = SKILLS[p2.student.skill];
+      const g1 = Math.floor(p1.skillGauge), g2 = Math.floor(p2.skillGauge);
       document.getElementById('hud-pct-1').textContent = `${sk1.icon} ${g1}%`;
       document.getElementById('hud-pct-2').textContent = `${sk2.icon} ${g2}%`;
-      const b1 = document.getElementById('hud-bar-1');
-      const b2 = document.getElementById('hud-bar-2');
-      b1.style.width = `${g1}%`;
-      b2.style.width = `${g2}%`;
-      b1.classList.toggle('ready', g1 >= 100);
-      b2.classList.toggle('ready', g2 >= 100);
+      const b1 = document.getElementById('hud-bar-1'), b2 = document.getElementById('hud-bar-2');
+      b1.style.width = `${g1}%`; b2.style.width = `${g2}%`;
+      b1.classList.toggle('ready', g1 >= 100); b2.classList.toggle('ready', g2 >= 100);
     }
 
     /* =========================================================================
-       7. RENDERING LOOPS (OPENING, GAMEPLAY, RESULT ANIMATION)
+       7. RENDERING LOOPS
        ========================================================================= */
     const openCanvas = document.getElementById('opening-bg-canvas');
     const openCtx = openCanvas.getContext('2d');
@@ -3061,20 +2841,15 @@
     const gameCtx = gameCanvas.getContext('2d');
 
     function resizeCanvases() {
-      openCanvas.width = window.innerWidth;
-      openCanvas.height = window.innerHeight;
-      gameCanvas.width = window.innerWidth;
-      gameCanvas.height = window.innerHeight;
+      openCanvas.width = window.innerWidth; openCanvas.height = window.innerHeight;
+      gameCanvas.width = window.innerWidth; gameCanvas.height = window.innerHeight;
       checkRotateOverlay();
     }
 
     function renderOpening(t) {
-      const w = openCanvas.width;
-      const h = openCanvas.height;
       openCtx.save();
-      openCtx.scale(w / GW, h / GH);
+      openCtx.scale(openCanvas.width / GW, openCanvas.height / GH);
       drawPlayground(openCtx, t);
-      // Demo bouncing ball & cheering characters
       const bx = NET_X + Math.sin(t * 1.4) * 260;
       const by = 220 - Math.abs(Math.sin(t * 2.8)) * 130;
       drawVolleyball(openCtx, bx, by, 24, t * 2, null);
@@ -3084,48 +2859,45 @@
     }
 
     function renderGame(t) {
-      const w = gameCanvas.width;
-      const h = gameCanvas.height;
       gameCtx.save();
-      gameCtx.scale(w / GW, h / GH);
-
-      if (shakeTimer > 0) {
-        gameCtx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
-      }
+      gameCtx.scale(gameCanvas.width / GW, gameCanvas.height / GH);
+      if (shakeTimer > 0) gameCtx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
 
       drawPlayground(gameCtx, t);
 
-      // Tear rain visual
       if (tearRain.active) {
-        gameCtx.strokeStyle = 'rgba(56, 189, 248, 0.78)';
-        gameCtx.lineWidth = 2.5;
+        gameCtx.strokeStyle = 'rgba(56, 189, 248, 0.78)'; gameCtx.lineWidth = 2.5;
         const xStart = tearRain.side === 1 ? 20 : NET_X + 20;
         for (let i = 0; i < 24; i++) {
           const rx = xStart + ((i * 39) % (NET_X - 40));
           const ry = ((t * 420 + i * 53) % (GROUND_Y - 40)) + 20;
-          gameCtx.beginPath();
-          gameCtx.moveTo(rx, ry);
-          gameCtx.lineTo(rx - 3, ry + 14);
-          gameCtx.stroke();
+          gameCtx.beginPath(); gameCtx.moveTo(rx, ry); gameCtx.lineTo(rx - 3, ry + 14); gameCtx.stroke();
         }
       }
 
-      // Angel golden light beam
       if (angel.active && angel.beamTimer > 0) {
         gameCtx.fillStyle = `rgba(254, 240, 138, ${Math.min(0.45, angel.beamTimer / 120)})`;
         gameCtx.fillRect(angel.x - 44, 0, 88, GROUND_Y);
       }
 
-      // Ground shadows
+      // Shadows
       const drawShadow = (sx, sr) => {
         gameCtx.fillStyle = 'rgba(15, 23, 42, 0.22)';
-        gameCtx.beginPath();
-        gameCtx.ellipse(sx, GROUND_Y + 4, sr, 7, 0, 0, Math.PI * 2);
-        gameCtx.fill();
+        gameCtx.beginPath(); gameCtx.ellipse(sx, GROUND_Y + 4, sr, 7, 0, 0, Math.PI * 2); gameCtx.fill();
       };
-      drawShadow(p1.x, 28);
-      drawShadow(p2.x, 28);
+      drawShadow(p1.x, 28); drawShadow(p2.x, 28);
       if (!p1.swallowedBall && !p2.swallowedBall) drawShadow(ball.x, 20);
+
+      // Background summons (Cheer squad & Iron Shield)
+      summons.forEach(sm => {
+        if (sm.type === 'cheer') drawCheerSquad(gameCtx, sm.side, t);
+        else if (sm.type === 'shield') {
+          const sx = sm.side === 1 ? 24 : NET_X + 18;
+          gameCtx.fillStyle = 'rgba(14, 165, 233, 0.25)';
+          gameCtx.strokeStyle = '#38bdf8'; gameCtx.lineWidth = 4;
+          gameCtx.beginPath(); gameCtx.roundRect(sx, GROUND_Y - 90, NET_X - 42, 92, 16); gameCtx.fill(); gameCtx.stroke();
+        }
+      });
 
       // Players
       [p1, p2].forEach(pl => {
@@ -3134,85 +2906,60 @@
           spiking: pl.spikeAnim > 0,
           moving: Math.abs(pl.vx) > 0.5 && pl.onGround,
           activeSkill: pl.activeSkill,
+          heroForm: pl.heroForm,
           stunned: pl.stunTimer > 0,
           swallowedBall: pl.swallowedBall,
+          tballHolding: pl.tballHolding,
           burrowed: pl.burrowed
         });
       });
 
-      // Summons
+      // Foreground summons
       summons.forEach(sm => {
         if (sm.type === 'dog') drawPuppy(gameCtx, sm.x, sm.y, sm.dir, t);
         else if (sm.type === 'bro') drawMiniBrother(gameCtx, sm.x, sm.y, 1.0, sm.side === 1 ? 1 : -1);
         else if (sm.type === 'sister') drawOlderSister(gameCtx, sm.x, sm.y, 1.0, sm.side === 1 ? 1 : -1, true);
         else if (sm.type === 'sangwon') drawChibi(gameCtx, ROSTER[8], sm.x, sm.y, 0.92, sm.side === 1 ? 1 : -1, { moving: true });
+        else if (sm.type === 'leeseungwoo') drawLeeSeungWoo(gameCtx, sm.x, sm.y, sm.side === 1 ? 1 : -1, t);
+        else if (sm.type === 'alien_ufo') {
+          drawUFO(gameCtx, sm.ufoX, sm.ufoY, sm.phase === 'arrive' || sm.phase === 'depart');
+          if (sm.phase !== 'depart' || sm.phaseTimer > 16) drawCuteAlien(gameCtx, sm.alienX, sm.alienY, t);
+        }
       });
 
-      // Secret Angel Teacher
-      if (angel.active) {
-        drawAngelTeacher(gameCtx, angel.x, angel.y, t, angel.hitCooldown > 0);
-      }
+      if (angel.active) drawAngelTeacher(gameCtx, angel.x, angel.y, t, angel.hitCooldown > 0);
+      if (!p1.swallowedBall && !p2.swallowedBall) drawVolleyball(gameCtx, ball.x, ball.y, ball.r, ball.angle, ball.effect);
 
-      // Ball
-      if (!p1.swallowedBall && !p2.swallowedBall) {
-        drawVolleyball(gameCtx, ball.x, ball.y, ball.r, ball.angle, ball.effect);
-      }
-
-      // Hit rings
       for (let i = hitRings.length - 1; i >= 0; i--) {
-        const hr = hitRings[i];
-        hr.r += 3.5;
-        hr.alpha -= 0.05;
-        gameCtx.strokeStyle = hr.color;
-        gameCtx.globalAlpha = Math.max(0, hr.alpha);
-        gameCtx.lineWidth = 4;
-        gameCtx.beginPath();
-        gameCtx.arc(hr.x, hr.y, hr.r, 0, Math.PI * 2);
-        gameCtx.stroke();
+        const hr = hitRings[i]; hr.r += 3.5; hr.alpha -= 0.05;
+        gameCtx.strokeStyle = hr.color; gameCtx.globalAlpha = Math.max(0, hr.alpha); gameCtx.lineWidth = 4;
+        gameCtx.beginPath(); gameCtx.arc(hr.x, hr.y, hr.r, 0, Math.PI * 2); gameCtx.stroke();
         gameCtx.globalAlpha = 1;
         if (hr.alpha <= 0 || hr.r >= hr.maxR) hitRings.splice(i, 1);
       }
 
-      // Giant Cat Punch FX
       for (let i = punchFx.length - 1; i >= 0; i--) {
-        const pf = punchFx[i];
-        pf.life--;
-        gameCtx.save();
-        gameCtx.translate(pf.x, pf.y);
+        const pf = punchFx[i]; pf.life--;
+        gameCtx.save(); gameCtx.translate(pf.x, pf.y);
         gameCtx.scale(pf.dir * (1.8 - pf.life * 0.03), 1.8 - pf.life * 0.03);
-        gameCtx.font = '46px sans-serif';
-        gameCtx.textAlign = 'center';
-        gameCtx.fillText('👊', 0, 14);
+        gameCtx.font = '46px sans-serif'; gameCtx.textAlign = 'center'; gameCtx.fillText('👊', 0, 14);
         gameCtx.restore();
         if (pf.life <= 0) punchFx.splice(i, 1);
       }
 
-      // Particles
       for (let i = particles.length - 1; i >= 0; i--) {
-        const pt = particles[i];
-        pt.x += pt.vx;
-        pt.y += pt.vy;
-        pt.vy += 0.14;
-        pt.life--;
-        gameCtx.fillStyle = pt.color;
-        gameCtx.globalAlpha = Math.max(0, pt.life / 35);
-        gameCtx.beginPath();
-        gameCtx.arc(pt.x, pt.y, 4.2, 0, Math.PI * 2);
-        gameCtx.fill();
+        const pt = particles[i]; pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.14; pt.life--;
+        gameCtx.fillStyle = pt.color; gameCtx.globalAlpha = Math.max(0, pt.life / 35);
+        gameCtx.beginPath(); gameCtx.arc(pt.x, pt.y, 4.2, 0, Math.PI * 2); gameCtx.fill();
         gameCtx.globalAlpha = 1;
         if (pt.life <= 0) particles.splice(i, 1);
       }
 
-      // Banner
       if (bannerTimer > 0) {
         gameCtx.save();
-        gameCtx.font = '34px Jua';
-        gameCtx.textAlign = 'center';
-        gameCtx.fillStyle = '#fef08a';
-        gameCtx.strokeStyle = '#7c2d12';
-        gameCtx.lineWidth = 6;
-        gameCtx.strokeText(bannerText, NET_X, 142);
-        gameCtx.fillText(bannerText, NET_X, 142);
+        gameCtx.font = '32px Jua'; gameCtx.textAlign = 'center';
+        gameCtx.fillStyle = '#fef08a'; gameCtx.strokeStyle = '#7c2d12'; gameCtx.lineWidth = 6;
+        gameCtx.strokeText(bannerText, NET_X, 142); gameCtx.fillText(bannerText, NET_X, 142);
         gameCtx.restore();
       }
 
@@ -3221,49 +2968,29 @@
 
     function renderResultAnimations(t) {
       if (!matchOver || !winnerStudent || !loserStudent) return;
-      const wCv = document.getElementById('win-av');
-      const lCv = document.getElementById('lose-av');
-      const wCtx = wCv.getContext('2d');
-      const lCtx = lCv.getContext('2d');
+      const wCv = document.getElementById('win-av'), lCv = document.getElementById('lose-av');
+      const wCtx = wCv.getContext('2d'), lCtx = lCv.getContext('2d');
 
-      // Winner: golden spotlight, confetti, bouncing happy face
       wCtx.clearRect(0, 0, wCv.width, wCv.height);
       const spot = wCtx.createRadialGradient(85, 85, 10, 85, 85, 82);
-      spot.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
-      spot.addColorStop(1, 'rgba(254, 240, 138, 0)');
-      wCtx.fillStyle = spot;
-      wCtx.fillRect(0, 0, 170, 170);
-
+      spot.addColorStop(0, 'rgba(254, 240, 138, 0.95)'); spot.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      wCtx.fillStyle = spot; wCtx.fillRect(0, 0, 170, 170);
       const confColors = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#ec4899'];
       for (let i = 0; i < 12; i++) {
-        const cx = ((i * 37 + Math.sin(t * 2 + i) * 14) % 160) + 5;
-        const cy = ((t * 55 + i * 29) % 175) - 5;
         wCtx.fillStyle = confColors[i % confColors.length];
-        wCtx.fillRect(cx, cy, 6, 6);
+        wCtx.fillRect(((i * 37 + Math.sin(t * 2 + i) * 14) % 160) + 5, ((t * 55 + i * 29) % 175) - 5, 6, 6);
       }
-      const bounceY = Math.abs(Math.sin(t * 6.5)) * 12;
-      drawChibi(wCtx, winnerStudent, 85, 128 - bounceY, 2.05, 1, { mood: 'happy' });
+      drawChibi(wCtx, winnerStudent, 85, 128 - Math.abs(Math.sin(t * 6.5)) * 12, 2.05, 1, { mood: 'happy' });
 
-      // Loser: dark raincloud, rain, shivering crying face
       lCtx.clearRect(0, 0, lCv.width, lCv.height);
       lCtx.fillStyle = 'rgba(100, 116, 139, 0.88)';
-      lCtx.beginPath();
-      lCtx.arc(68, 24, 14, 0, Math.PI * 2);
-      lCtx.arc(85, 19, 17, 0, Math.PI * 2);
-      lCtx.arc(102, 24, 14, 0, Math.PI * 2);
-      lCtx.fill();
-      lCtx.strokeStyle = '#38bdf8';
-      lCtx.lineWidth = 2;
+      lCtx.beginPath(); lCtx.arc(68, 24, 14, 0, Math.PI * 2); lCtx.arc(85, 19, 17, 0, Math.PI * 2); lCtx.arc(102, 24, 14, 0, Math.PI * 2); lCtx.fill();
+      lCtx.strokeStyle = '#38bdf8'; lCtx.lineWidth = 2;
       for (let i = 0; i < 4; i++) {
-        const rx = 64 + i * 14;
-        const ry = 38 + ((t * 70 + i * 19) % 34);
-        lCtx.beginPath();
-        lCtx.moveTo(rx, ry);
-        lCtx.lineTo(rx - 2, ry + 7);
-        lCtx.stroke();
+        const rx = 64 + i * 14, ry = 38 + ((t * 70 + i * 19) % 34);
+        lCtx.beginPath(); lCtx.moveTo(rx, ry); lCtx.lineTo(rx - 2, ry + 7); lCtx.stroke();
       }
-      const shiverX = Math.sin(t * 28) * 2.2;
-      drawChibi(lCtx, loserStudent, 85 + shiverX, 132, 2.0, -1, { mood: 'cry' });
+      drawChibi(lCtx, loserStudent, 85 + Math.sin(t * 28) * 2.2, 132, 2.0, -1, { mood: 'cry' });
     }
 
     let lastTime = performance.now();
@@ -3305,7 +3032,6 @@
       window.addEventListener('keydown', (e) => handleKey(e, true));
       window.addEventListener('keyup', (e) => handleKey(e, false));
 
-      // Unlock Web Audio on first user interaction
       const unlockAudio = () => {
         Sound.init();
         if (!Sound.muted && !Sound.bgmTrack) {
@@ -3319,15 +3045,10 @@
       window.addEventListener('pointerdown', unlockAudio);
       window.addEventListener('keydown', unlockAudio);
 
-      // Opening buttons
       document.getElementById('btn-mode-1p').addEventListener('click', () => enterSelect('1P'));
       document.getElementById('btn-mode-2p').addEventListener('click', () => enterSelect('2P'));
-      document.getElementById('btn-open-install').addEventListener('click', () => {
-        document.getElementById('install-modal').classList.add('show');
-      });
-      document.getElementById('btn-close-install').addEventListener('click', () => {
-        document.getElementById('install-modal').classList.remove('show');
-      });
+      document.getElementById('btn-open-install').addEventListener('click', () => document.getElementById('install-modal').classList.add('show'));
+      document.getElementById('btn-close-install').addEventListener('click', () => document.getElementById('install-modal').classList.remove('show'));
       document.getElementById('btn-native-install').addEventListener('click', async () => {
         if (!deferredInstallPrompt) return;
         deferredInstallPrompt.prompt();
@@ -3338,12 +3059,8 @@
       });
       document.getElementById('btn-open-mute').addEventListener('click', toggleMute);
       document.getElementById('btn-open-fs').addEventListener('click', toggleFullscreen);
-      document.getElementById('btn-dismiss-rotate').addEventListener('click', () => {
-        rotateDismissed = true;
-        checkRotateOverlay();
-      });
+      document.getElementById('btn-dismiss-rotate').addEventListener('click', () => { rotateDismissed = true; checkRotateOverlay(); });
 
-      // Select screen buttons
       document.getElementById('p-card-1').addEventListener('click', () => { activeSlot = 1; updateSelectPreviews(); });
       document.getElementById('p-card-2').addEventListener('click', () => { activeSlot = 2; updateSelectPreviews(); });
       document.getElementById('btn-random-pick').addEventListener('click', () => {
@@ -3368,18 +3085,13 @@
         });
       });
 
-      // Gameplay HUD buttons
       document.getElementById('btn-game-home').addEventListener('click', () => showScreen('opening'));
       document.getElementById('btn-game-restart').addEventListener('click', startMatch);
       document.getElementById('btn-game-mute').addEventListener('click', toggleMute);
-      document.getElementById('btn-game-touch').addEventListener('click', () => {
-        touchEnabled = !touchEnabled;
-        updateTouchControlsVisibility();
-      });
+      document.getElementById('btn-game-touch').addEventListener('click', () => { touchEnabled = !touchEnabled; updateTouchControlsVisibility(); });
       document.getElementById('btn-game-fs').addEventListener('click', toggleFullscreen);
       document.getElementById('btn-game-pause').addEventListener('click', togglePause);
 
-      // Pause & Result modals
       document.getElementById('btn-resume').addEventListener('click', togglePause);
       document.getElementById('btn-pause-select').addEventListener('click', () => showScreen('select'));
       document.getElementById('btn-pause-home').addEventListener('click', () => showScreen('opening'));
