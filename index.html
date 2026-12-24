@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>빛나국 배구왕 v1.04</title>
+  <title>빛나국 배구왕 v1.05</title>
   <meta name="application-name" content="빛나국 배구왕" />
   <meta name="apple-mobile-web-app-title" content="빛나국 배구왕" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -743,7 +743,7 @@
       </div>
     </div>
 
-    <div class="version-badge">v1.04</div>
+    <div class="version-badge">v1.05</div>
   </section>
 
   <!-- 2. CHARACTER SELECT SCREEN -->
@@ -2460,8 +2460,10 @@
       } else if (skId === 'dog_walk') {
         pl.skillTimer = 120;
         showBanner(`${pl.student.name} 🐶 강아지산책!`, 80);
-        summons.push({ type: 'dog', side: pl.slot, x: pl.x - 36, y: GROUND_Y - 8, dir: 1, timer: 120, hitCD: 0 });
-        summons.push({ type: 'dog', side: pl.slot, x: pl.x + 36, y: GROUND_Y - 8, dir: -1, timer: 120, hitCD: 0 });
+        const minX = pl.slot === 1 ? 44 : NET_X + 44;
+        const maxX = pl.slot === 1 ? NET_X - 44 : GW - 44;
+        summons.push({ type: 'dog', side: pl.slot, x: Math.max(minX, Math.min(maxX, pl.x - 52)), y: GROUND_Y - 10, dir: -1, timer: 120, hitCD: 0 });
+        summons.push({ type: 'dog', side: pl.slot, x: Math.max(minX, Math.min(maxX, pl.x + 52)), y: GROUND_Y - 10, dir: 1, timer: 120, hitCD: 0 });
       } else if (skId === 'summon_sangwon') {
         pl.skillTimer = 120;
         showBanner(`${pl.student.name} 🤝 박상원 소환!`, 80);
@@ -2776,6 +2778,23 @@
           if (sm.hitCD <= 0 && Math.hypot(ball.x - sm.x, ball.y - (sm.y - 18)) < 64 && pointPause <= 0) {
             ball.vx = dir * 7.8; ball.vy = -10.0; sm.hitCD = 28;
             Sound.bounce(); spawnParticles(ball.x, ball.y, '#60a5fa', 12);
+          }
+        } else if (sm.type === 'dog') {
+          if (onSide && ball.y > 220) {
+            const targetDir = Math.sign(ball.x - sm.x);
+            if (targetDir !== 0 && Math.abs(ball.x - sm.x) > 16) sm.dir = targetDir;
+          }
+          sm.x += sm.dir * 5.6 * dt;
+          if (sm.x < minX) { sm.x = minX; sm.dir = 1; }
+          if (sm.x > maxX) { sm.x = maxX; sm.dir = -1; }
+          if (sm.hitCD <= 0 && pointPause <= 0 && Math.abs(ball.x - sm.x) < 58 && ball.y + ball.r >= GROUND_Y - 72) {
+            ball.vx = dir * 8.2;
+            ball.vy = -10.8;
+            ball.effect = null;
+            sm.hitCD = 22;
+            Sound.bounce();
+            spawnParticles(ball.x, ball.y, '#d97706', 14);
+            spawnHitRing(ball.x, ball.y, '#f59e0b', 72);
           }
         } else if (sm.type === 'sangwon') {
           if (onSide) sm.x += Math.sign(ball.x - sm.x) * 6.5 * dt;
